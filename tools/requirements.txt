@@ -1,0 +1,8 @@
+# Shared tools venv (thumbnails, graphics, healthcheck). Whisper and ComfyUI have their own environments.
+rembg[cpu]>=2.0.60
+onnxruntime
+opencv-python-headless
+pillow>=10
+numpy
+pyyaml
+requests

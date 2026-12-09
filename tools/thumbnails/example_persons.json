@@ -1,0 +1,5 @@
+[
+  {"mode": "iclight", "src": "<EPISODE_DIR>/assets/thumbnail/frame_07.jpg", "out": "<EPISODE_DIR>/assets/thumbnail/person_A.png",
+   "light": "Top Left Light", "prompt": "person, surprised open mouth, warm golden sunlight on face", "fidelity": 0.9, "denoise": 0.5},
+  {"src": "<EPISODE_DIR>/assets/thumbnail/frame_07.jpg", "out": "<EPISODE_DIR>/assets/thumbnail/cut_A.png"}
+]

@@ -48,7 +48,8 @@ For the VFX artist, Editor and Meme and comedy editor.
 - Pop-culture references only via screenshots the creator supplies; never generate a real actor's likeness; never frames with nudity.
 - **Green-screen memes**: always keyed and composited over the vlog shot (ffmpeg chromakey + despill to ProRes 4444 alpha, or Resolve 3D Keyer), never full-screen with raw green. Keep the meme's own audio; check a frame for clean keying.
 - Vertical clips in 16:9: fill the frame (zoom ~3.2x, reframe on the subject) unless a framed story window is intended.
-- Story window: vertical talking clip in a framed window over a full-screen scenic of the place being described.
+- Story window: when the creator tells a legend or story while sitting or talking, place the vertical clip in a framed window (built by `graphics/story_window.py`) over a full-screen drone or scenic shot of the place being described.
+- Info cards (`graphics/info_card.py`): small accent-colour caps label, sentence below, pop-in with a pop sound; placed in empty space, never over faces.
 - Punch-in reaction zoom (2-2.2x for 1-2 s) with a comic sticker and a boing + laugh.
 - Letterbox 2.39:1 for scenic sequences; subtle grain and light leaks; glitch/RGB split only for energetic beats; doodles for comedy; VHS look only for flashbacks.
 - **Animated cost cards**: ticking numbers, coin SFX, footnote with the verified exchange rate and its date. Costs come from the creator; never invent them.

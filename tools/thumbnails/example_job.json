@@ -1,0 +1,12 @@
+[
+  {
+    "out": "<EPISODE_DIR>/assets/thumbnail/thumb_A.jpg",
+    "background": "<EPISODE_DIR>/assets/thumbnail/background_frame.jpg",
+    "bg_crop_y": 0.0,
+    "people": [
+      {"video": "<RAW_CLIP>.mp4", "time": 32.6, "face_width": 250, "face_x": 250, "face_y": 300, "side": "left"},
+      {"image": "<EPISODE_DIR>/assets/thumbnail/second_person.jpg", "face_width": 150, "face_x": 1060, "face_y": 330, "side": "right", "face_light": 1.18}
+    ],
+    "text": {"lines": ["WE COULDN'T", "BREATHE!"], "colors": ["white", "yellow"], "x": 520, "y": 26, "max_width": 600}
+  }
+]

@@ -2,5 +2,21 @@ dist/
 *.zip
 .DS_Store
 __pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Your own config and paths stay private
 vlog.config.yaml
 !examples/**/vlog.config.yaml
+
+# Local tool environments, models and outputs (installed on your machine, never committed)
+tools/venv/
+tools/whisper/env/
+tools/comfyui/ComfyUI/
+tools/fonts/
+tools/thumbnails/yunet.onnx
+tools/TOOLS.md
+*.log
+*.done
+*.part

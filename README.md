@@ -1,389 +1,528 @@
-# Vlog Editor Skills
+<p align="center"><img src=".claude-plugin/icon.png" width="120" alt="vlog-editor-agent icon"></p>
 
-[![Validate skills](https://github.com/devrishal/vlog-editor-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/devrishal/vlog-editor-skills/actions/workflows/validate.yml)
+# Vlog Editor Agent
+
+**A story-first post-production team for vlogs in DaVinci Resolve: one Director agent and 19 specialists that plan, cut, score, mix, grade, review, thumbnail and publish your episodes, with your approval at every important step.**
+
+[![Validate](https://github.com/devrishal-organisation/vlog-editor-agent/actions/workflows/validate.yml/badge.svg)](https://github.com/devrishal-organisation/vlog-editor-agent/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#claude-code-plugin-recommended)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-8A2BE2)](https://agentskills.io)
 
-**Turn an AI agent into a full post-production team for your travel and daily-life vlogs in DaVinci Resolve.**
+You bring raw footage from your phone, camera or drone. The agent team finds the story with you, edits without ever cutting someone mid-sentence, scores and mixes like a film, grades the footage, and delivers a 4K episode with subtitles, Shorts, thumbnails and publishing text. Transcription, thumbnails and graphics run on **free local models on your own computer**, and the agents themselves can run on **Claude or a local LLM**.
 
-You give it raw footage from your phone, camera or drone. It plans the story with you, edits without ever cutting someone mid-sentence, scores and mixes like a film, grades the footage cinematically, and delivers a 4K episode with subtitles, Shorts and publishing assets. It stops for your approval before anything important happens.
+It was built while editing a real multi-day Iceland road-trip series and then generalised, so every rule in it comes from a real edit.
 
 ---
 
 ## Contents
 
-1. [What is this?](#1-what-is-this)
-2. [What you get](#2-what-you-get)
-3. [How it works](#3-how-it-works)
-4. [The agent team](#4-the-agent-team)
-5. [Requirements](#5-requirements)
-6. [Install](#6-install)
-7. [Configure (placeholders)](#7-configure-placeholders)
-8. [Use it](#8-use-it)
-9. [What the agent produces](#9-what-the-agent-produces)
-10. [The rules it always follows](#10-the-rules-it-always-follows)
-11. [Inside the skill (file by file)](#11-inside-the-skill-file-by-file)
-12. [Customising for your own style](#12-customising-for-your-own-style)
-13. [Worked example: Iceland](#13-worked-example-iceland)
-14. [Privacy](#14-privacy)
+1. [What you get](#1-what-you-get)
+2. [How it works](#2-how-it-works)
+3. [The agent team](#3-the-agent-team)
+4. [Requirements](#4-requirements)
+5. [Install](#5-install)
+6. [Configure](#6-configure)
+7. [Use it](#7-use-it)
+8. [Local tools (Whisper, ComfyUI, thumbnails, graphics)](#8-local-tools)
+9. [Local LLM as the brain](#9-local-llm-as-the-brain)
+10. [What the agents produce](#10-what-the-agents-produce)
+11. [The rules it always follows](#11-the-rules-it-always-follows)
+12. [Repository layout](#12-repository-layout)
+13. [Customising](#13-customising)
+14. [Privacy and safety](#14-privacy-and-safety)
 15. [FAQ and troubleshooting](#15-faq-and-troubleshooting)
-16. [Repository layout](#16-repository-layout)
-17. [Contributing](#17-contributing)
-18. [License](#18-license)
+16. [Contributing and licence](#16-contributing-and-licence)
 
 ---
 
-## 1. What is this?
+## 1. What you get
 
-An **Agent Skill** is a folder of instructions (a `SKILL.md` plus optional reference files) that teaches an AI agent how to do one kind of job well. The format is an open standard ([agentskills.io](https://agentskills.io)) supported by Claude (Claude Code, Claude.ai and the desktop app), GitHub Copilot and other coding agents.
-
-This repo contains one skill, **`travel-vlog-editor`**, which teaches an agent to edit vlogs the way a professional post-production team would: **story first**, with picture and sound designed together.
-
-It was built and refined while editing a real multi-day Iceland road-trip series, then generalised so anyone can use it.
-
-## 2. What you get
-
-| Area | What the agent does |
+| Area | What the team does |
 |---|---|
-| **Story** | Finds the hook, builds an arc (Hook → Setup → Challenges → Turn → Resolution), plants setups and pays them off, and gives each episode one emotional centre |
-| **Editing** | Cuts only in silent gaps using a speech map and word timestamps, uses J/L-cuts, puts b-roll over talking, adds pattern breaks to keep viewers watching, and recaps the previous episode |
-| **Music** | Uses film-composer methods: a spotting sheet, an intensity curve, and layered music (bed, theme, pulse, signature, accents, world). It only stacks tracks whose key and tempo match, edits music on phrase boundaries, and lands hits on cuts and reveals |
-| **Sound design** | Emotion sounds (laughs, shocks, awe, tension), ambience, foley, sound bridges and a dialogue-first mix at -14 LUFS |
-| **Colour** | HDR colour management, shot matching across cameras, a consistent series look, careful skin tones, and scope checks |
-| **4K delivery** | Super Scale, noise reduction and sharpening in the right order, with every source checked at 100% zoom |
-| **Effects** | Trending effects (text behind the subject, tracked labels, map hops, cost cards, speed ramps, match cuts) chosen to serve the story, with limits so they stay special |
-| **Facts** | Every claim on screen or in voice-over is checked by web search and footage GPS |
-| **Publishing** | SRT subtitles, 3-5 vertical Shorts, title options, thumbnail concepts, chapters, a description with music credits, and an upload checklist |
+| **Story** | Finds the episode's emotional centre with you, builds an arc (hook, setup, rising challenges, turn, resolution), opens loops and pays them off, writes the beat sheet and voice-over scripts |
+| **Editing** | Cuts only in silent gaps from a speech map and word timestamps, J/L-cuts, softened jump cuts, b-roll over talking, pattern breaks, map hops between places, previous-episode recap |
+| **Music** | Film-composer method: spotting sheet, intensity curve, layered score (bed, theme, pulse, signature, accents, world), key-compatible stacking, phrase-aware edits, hits on cuts and reveals |
+| **Sound** | Dialogue-first mix, ducking, ambience, foley, an emotion sound map, a sound on every pop-in, loudness test at -14 LUFS / -1 dBTP |
+| **Colour** | HDR colour management, shot matching across cameras, a series look, skin-tone checks, 4K noise reduction and sharpening in the right order |
+| **Effects** | Text behind subject, tracked labels, info cards, story windows, cost cards, map hops, speed ramps, memes (only if you allow them) |
+| **Review** | A retention review like a first-time viewer, and an independent QA pass that did not build the edit |
+| **Delivery** | 4K export, SRT subtitles, 3-5 vertical Shorts, thumbnails built locally, titles, chapters, description and credits |
+| **Pipeline** | Episode setup and wrap-up, GPU proxies, drive checks, timeline snapshots and diffs, Resolve scripting, tool health checks |
 
-## 3. How it works
+It works in four places from the same files:
 
-The agent acts as a **Director**. It runs a set of specialists (as sub-agents where the tool supports them) and passes each one only the information it needs.
+| Where | What you install | Best for |
+|---|---|---|
+| **Claude Code** | Plugin: Director + 19 subagents + commands + skill | The full team, recommended |
+| **Standalone app** | `vlog-agent` terminal app (Claude Agent SDK) | Running without opening Claude Code; local LLMs |
+| **Claude.ai / Claude desktop app** | The `travel-vlog-editor` skill zip | Chatting with the Director in the Claude app |
+| **GitHub Copilot, Codex, Cursor, Gemini CLI** | Clone the repo (`AGENTS.md`, Copilot custom agent) | Teams that live in another coding agent |
+
+---
+
+## 2. How it works
+
+### Architecture
 
 ```mermaid
-flowchart TD
-    A[0. Pipeline engineer<br/>project, proxies, backups] --> B[1. Footage logger + Drone specialist<br/>clip log, transcript, speech map]
-    B --> C[2. Story writer + Fact checker<br/>+ first music, effects and comedy plans]
-    C --> D{{STOP: you approve the beat sheet}}
-    D --> E[3. Build in a picture–sound sync loop<br/>Editor · Composer · Sound · VFX · Drone · AI]
-    E --> F[4. Colourist]
-    F --> G[5. Retention reviewer<br/>watches like a first-time viewer]
-    G --> H[6. QA reviewer<br/>independent final check]
-    H --> I{{STOP: you approve the render}}
-    I --> J[7. Subtitles · Shorts · Packaging and publish]
+flowchart TB
+    You([You, the creator]) <-->|approvals, answers, feedback| D
+
+    subgraph Agent["Agent layer: Claude Code plugin, vlog-agent app, Claude.ai skill, Copilot agent"]
+        D[Director<br/>skill: travel-vlog-editor]
+        D --> S[19 specialist agents<br/>agents/*.md]
+        D -.reads.-> C[(vlog.config.yaml)]
+        D -.reads.-> REF[(references/*.md)]
+    end
+
+    subgraph Brain["Model"]
+        CL[Claude]
+        LL[Local LLM<br/>Ollama / LM Studio]
+    end
+    Agent --- CL
+    Agent -. optional .- LL
+
+    subgraph Machine["Your computer"]
+        R[DaVinci Resolve Studio<br/>via MCP / scripting API]
+        T[Local tools<br/>Whisper, ComfyUI,<br/>thumbmaker, graphics, ffmpeg]
+        F[(Footage, SFX library,<br/>music, LUTs)]
+    end
+    S --> R
+    S --> T
+    S --> F
 ```
 
-### The picture–sound sync loop
+- The **Director** is the only agent that talks to you. It plans, delegates and merges results, and stops for your approval.
+- **Specialists** each get a narrow job, the files they need and nothing else. Reviewers are read-only.
+- **Heavy media work stays local**: transcription, cut-outs, relighting, cards and proxies run on your GPU with free models.
+- **DaVinci Resolve** is driven through its scripting API, usually through a Resolve MCP server you connect yourself.
 
-Picture and sound are built together, not one after the other:
+### The episode flow
 
-1. The Story writer and Score composer decide, beat by beat, where music starts and stops, how intense it is, and where silence goes.
-2. The Editor builds a rough cut.
-3. The Composer analyses the chosen music (beats, phrases, energy, key) and returns hit points.
-4. The Editor nudges b-roll cuts onto the beats (never cutting dialogue). The VFX artist times titles to the same points, and the Sound designer places effects in the speech gaps.
-5. The Composer refits the music to the final picture and sets the mix.
-6. Steps 3-5 repeat after every picture change. **Story and dialogue always win.**
+```mermaid
+flowchart LR
+    P0[0. Pipeline engineer<br/>tools check, drives,<br/>timeline snapshot] --> P1[1. Footage logger<br/>+ Drone specialist<br/>transcript, speech map,<br/>best moments]
+    P1 --> P2[2. Story writer + Fact checker<br/>+ first passes from composer,<br/>VFX, comedy, thumbnails]
+    P2 --> G1{{"STOP<br/>you approve the<br/>beat sheet"}}
+    G1 --> P3[3. Build in the sync loop<br/>Editor, Composer, Music,<br/>Sound, VFX, Memes, AI gen]
+    P3 --> P4[4. Colourist]
+    P4 --> P5[5. Retention reviewer<br/>then fixes]
+    P5 --> P6[6. QA reviewer]
+    P6 --> G2{{"STOP<br/>you approve<br/>the render"}}
+    G2 --> P7[7. Subtitles, Shorts,<br/>Thumbnails, Packaging]
+    P7 --> W[Wrap-up<br/>relink, archive, clean]
+```
 
-## 4. The agent team
+### Picture and sound are designed together
 
-| # | Role | Job |
+```mermaid
+sequenceDiagram
+    participant SW as Story writer
+    participant SC as Score composer
+    participant ED as Editor
+    participant FX as VFX artist
+    participant SD as Sound designer
+    participant DIR as Director
+    SW->>SC: Spotting session on the beat sheet (music in/out, intensity, silences)
+    ED->>SC: Rough cut + scene timings
+    SC->>ED: Beat grid, hit points, cut suggestions
+    ED->>ED: Nudge b-roll cuts onto beats (never dialogue)
+    SC->>FX: Hit points for titles and transitions
+    SC->>SD: Hit points for SFX and emotion sounds
+    SC->>SC: Refit music to final picture, set the mix
+    Note over SW,SD: Repeat after every picture change
+    DIR-->>ED: Story and dialogue win every conflict
+```
+
+### Every change goes through you
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant D as Director
+    participant A as Specialist
+    participant R as Resolve
+    D->>R: Dump timeline, diff with last snapshot
+    D->>You: "Resolve changed since last time: ...?" (only if it did)
+    You->>D: Feedback (e.g. "cut 2:14-2:20, bigger laugh at 5:03")
+    D->>You: Numbered change list: where, what is there now, what changes, why, cost
+    You->>D: 1 go, 2 no, 3 change to ...
+    D->>A: Apply only the "go" items
+    A->>R: Backup timeline, edit from the end backwards
+    A->>D: Done / not done / changed, with new timecodes
+    D->>You: Report + red marker and playhead 3 s before each cut
+```
+
+---
+
+## 3. The agent team
+
+```mermaid
+mindmap
+  root((Director))
+    Prep
+      Pipeline engineer + Tools keeper
+      Footage logger
+      Drone specialist
+    Story
+      Story writer
+      Fact checker
+    Build
+      Editor
+      VFX artist
+      Meme and comedy editor
+      AI generator
+    Sound
+      Score composer
+      Music supervisor
+      Sound designer
+    Finish
+      Colourist
+    Review
+      Retention reviewer
+      QA reviewer
+    Deliver
+      Subtitles
+      Shorts editor
+      Thumbnail designer
+      Packaging and publish
+```
+
+| Agent | Job | Tools |
 |---|---|---|
-| 1 | **Director** | Owns the plan, approvals and hand-offs. The only role that talks to you |
-| 2 | **Footage logger** | Lists every clip, transcribes speech with word timestamps, builds the speech map and tags the best moments |
-| 3 | **Story writer** | Writes the arc, beat sheet and voice-over script, and lists lines that might be cut so you can approve them |
-| 4 | **Editor** | Builds the timeline from the approved beat sheet |
-| 5 | **VFX artist** | Checks current trends and applies effects from the toolkit |
-| 6 | **Score composer** | Writes the spotting sheet, layer plan, beat grid and music cue sheet |
-| 7 | **Music supervisor** | Finds and clears licence-safe music and keeps the credits |
-| 8 | **Sound designer** | Handles SFX, ambience, emotion sounds, dialogue cleanup and the audio acceptance test |
-| 9 | **AI generator** | Makes voice-overs, original stingers, AI cutaways and map animations, always with your approval |
-| 10 | **Colourist** | Grades the episode to the series look and the 4K standard |
-| 11 | **Retention reviewer** | Watches with sound on and flags slow, confusing or flat moments |
-| 12 | **QA reviewer** | Does an independent check before render, without having built the edit |
-| 13 | **Subtitles** | Writes YouTube-ready `.srt` files, translated naturally |
-| 14 | **Shorts** | Cuts 3-5 vertical Shorts with a strong hook and a loopable ending |
-| 15 | **Packaging and publish** | Writes titles, thumbnail ideas, chapters, the description and the upload checklist |
-| 16 | **Drone specialist** | Rates drone shots by type and story use, and checks locations from GPS |
-| 17 | **Fact checker** | Verifies every claim with sources |
-| 18 | **Meme and comedy editor** | Times memes and comedy (optional, off by default) |
-| 19 | **Pipeline engineer** | Handles Resolve settings, scripting, proxies, relinking, disk space and render estimates |
+| `director` | Plans, delegates, collects approvals, owns the task list. The only one who talks to you | all |
+| `pipeline-engineer` | Tools health check, timeline dumps, drives, proxies, cache, relinking, render settings, episode setup and wrap-up | all (Resolve MCP) |
+| `footage-logger` | Clip inventory, local Whisper transcript, VAD speech map, best moments | files, shell |
+| `drone-specialist` | Rates drone shots, matches them to script lines, verifies places from GPS | files, shell |
+| `story-writer` | Emotional centre, arc, hook, beat sheet, VO scripts, approval list | files, web |
+| `fact-checker` | Verifies every claim on screen and in VO with sources | files, web |
+| `editor` | Builds and revises the Resolve timeline from approved items only | all (Resolve MCP) |
+| `vfx-artist` | Titles, tracked text, cards, transitions, trend check | all |
+| `score-composer` | Spotting sheet, layers, beat grid, hit points, cue sheet | files, shell |
+| `music-supervisor` | Finds and clears licence-safe music, credits | files, shell, web |
+| `sound-designer` | SFX, ambience, emotion sounds, dialogue cleanup, loudness test | all |
+| `meme-comedy-editor` | Jokes, memes, stings and laughs (only if allowed) | files, shell |
+| `ai-generator` | Voice-overs, your own VO cleanup, rare AI images or stingers | all (voice MCP) |
+| `colourist` | Grade, shot matching, series look, 4K finishing | all (Resolve MCP) |
+| `retention-reviewer` | First-time-viewer review with timestamped fixes (read-only) | read, shell |
+| `qa-reviewer` | Independent final checklist (read-only) | read, shell |
+| `subtitles` | SRT files per language from the final export | files, shell |
+| `shorts-editor` | 3-5 vertical Shorts | files, shell |
+| `thumbnail-designer` | Thumbnail concepts and builds with the local tools | files, shell |
+| `packaging-publisher` | Titles, description, chapters, tags, credits, upload checklist | files, web |
 
-Full role descriptions: [`references/agents.md`](skills/travel-vlog-editor/references/agents.md).
+The agent files in [`agents/`](agents) are generated from one table in [`scripts/build_agents.py`](scripts/build_agents.py), so the plugin, the app and the Copilot agent always describe the same team.
 
-## 5. Requirements
+---
 
-| Need | Why |
+## 4. Requirements
+
+| Need | Notes |
 |---|---|
-| **DaVinci Resolve Studio** | The paid version includes the scripting API, Magic Mask, Super Scale and Voice Isolation that the skill uses |
-| **An agent that supports skills** | Claude Code, Claude.ai or the desktop app, GitHub Copilot, or any agent that reads `AGENTS.md` |
-| **ffmpeg** | Audio loudness measurement, keying, rendering stills to clips |
-| **Speech-to-text with word timestamps** (e.g. Whisper) | Transcripts and the speech map, so the agent never cuts mid-word |
-| **Python + librosa** *(recommended)* | Analysing music key, tempo and beats |
-| **A way for the agent to control Resolve** *(optional)* | A Resolve MCP server or computer use, so the agent can build the timeline itself. Without it, the agent gives you exact cue lists and instructions |
-| **A voice/TTS tool** *(optional)* | AI voice-over. Only use voices you own or are licensed to use |
+| **DaVinci Resolve Studio** | Scripting API needed for automation. A Resolve MCP server lets the agents drive it; without one they write plans and mark GUI steps for you |
+| **An agent host** | Claude Code (2.1+), or Python 3.10+ for the standalone app, or the Claude app, or Copilot/Codex/Cursor |
+| **A model** | Claude (Pro/Max plan or an API key), or a local LLM through Ollama 0.14+ / LM Studio 0.4.1+ |
+| **Local tools** (recommended) | Python 3.12, ffmpeg, git; NVIDIA GPU with 6 GB+ for Whisper and ComfyUI (CPU and Apple work, slower) |
+| **Disk** | ~3 GB for Whisper large-v3 and the tools venv; ~8 GB more for ComfyUI models; space for proxies and 4K renders |
 
-## 6. Install
+---
 
-### Claude Code
+## 5. Install
+
+### Claude Code plugin (recommended)
 
 ```text
-/plugin marketplace add devrishal/vlog-editor-skills
-/plugin install travel-vlog-editor@vlog-editor-skills
+/plugin marketplace add devrishal-organisation/vlog-editor-agent
+/plugin install vlog-editor-agent@vlog-editor-agent
 ```
+
+On Claude Code 2.1.275 or later you can do it in one step:
+
+```text
+/plugin install vlog-editor-agent --marketplace devrishal-organisation/vlog-editor-agent
+```
+
+You get the `director` agent, 19 specialist subagents (`/agents` lists them as `vlog-editor-agent:<name>`), the `travel-vlog-editor` skill, and four commands:
+
+| Command | What it does |
+|---|---|
+| `/vlog-editor-agent:init-config` | Asks for your folders and settings and writes `vlog.config.yaml` |
+| `/vlog-editor-agent:new-episode 6` | Folders, Resolve project, used-clip copies, GPU proxies, footage log and transcript |
+| `/vlog-editor-agent:edit-episode 6` | Runs the whole flow as the Director (also: `... 6 apply my feedback list`) |
+| `/vlog-editor-agent:tools-check` | Health-checks Whisper, ComfyUI, thumbmaker, graphics, ffmpeg and the GPU |
+
+To make the Director the main agent of a session: `claude --agent vlog-editor-agent:director`.
+
+### Standalone app
+
+```bash
+git clone https://github.com/devrishal-organisation/vlog-editor-agent
+cd vlog-editor-agent
+python -m venv .venv
+.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
+pip install -e app
+vlog-agent edit 6 --project "<PROJECT_DIR>"
+```
+
+Details: [app/README.md](app/README.md).
 
 ### Claude.ai or the Claude desktop app
 
-1. Download **`travel-vlog-editor.zip`** from the [latest release](https://github.com/devrishal/vlog-editor-skills/releases/latest).
-2. Open **Settings → Capabilities → Skills**, choose **Upload skill**, and select the zip.
-3. Make sure code execution is turned on.
+1. Download `travel-vlog-editor.zip` from the [latest release](https://github.com/devrishal-organisation/vlog-editor-agent/releases/latest).
+2. In the Claude app, open **Settings → Capabilities → Skills** and upload the zip.
+3. Ask: *"Edit episode 6 of my series with the travel-vlog-editor skill."* The Director runs the specialist roles itself, or as sub-agents where the app offers them.
 
-### GitHub Copilot
+### GitHub Copilot, Codex, Cursor and others
 
-Clone this repo, or copy `skills/travel-vlog-editor/`, `AGENTS.md` and `.github/` into your project.
-- Copilot reads `.github/copilot-instructions.md` automatically.
-- Pick the **travel-vlog-editor** custom agent from the agent picker (`.github/agents/travel-vlog-editor.agent.md`).
+Clone the repo (or add it to your workspace). Copilot picks up `.github/copilot-instructions.md` and the **`vlog-director`** custom agent; Codex, Cursor and Gemini CLI read [`AGENTS.md`](AGENTS.md). Each role's instructions are in `agents/<role>.md`.
 
-### Other agents (Cursor, Codex, Gemini CLI and others)
+### Local tools
 
-Copy `skills/travel-vlog-editor/` into your project and keep `AGENTS.md` at the root. Most agents read `AGENTS.md` automatically.
-
-## 7. Configure (placeholders)
-
-Everything personal (names, folders, voices, series style) lives in **one file** in your project, never inside the skill.
+```bat
+:: Windows
+copy the tools\ folder to where you keep your tools, then:
+install.bat            :: shared venv, fonts, face model, Whisper
+install.bat comfyui    :: also ComfyUI and image models
+```
 
 ```bash
-cp skills/travel-vlog-editor/assets/vlog.config.example.yaml ./vlog.config.yaml
+# macOS / Linux
+./tools/install.sh
+./tools/install.sh comfyui
 ```
 
-Then replace every `<PLACEHOLDER>`:
+See [section 8](#8-local-tools).
 
-| Key | Placeholder | What to put there |
+---
+
+## 6. Configure
+
+Everything personal lives in one file in your project folder, `vlog.config.yaml`. It is git-ignored, so your paths never end up in a repo. Run `/vlog-editor-agent:init-config`, or copy the [template](skills/travel-vlog-editor/assets/vlog.config.example.yaml) and replace every `<PLACEHOLDER>`. **The agents refuse to start while any placeholder is left.**
+
+| Key | Placeholder | What it is |
 |---|---|---|
-| `creator.name` | `<CREATOR_NAME>` | Your name or channel persona |
-| `co_creators` | `<CO_CREATOR_NAME>` | People who regularly appear or film (optional) |
-| `series.name` | `<SERIES_NAME>` | e.g. "Japan Trip" |
-| `series.theme_track` | `<SERIES_THEME_TRACK>` | A licence-safe track for openings, maps and next-episode teases |
-| `series.look` | `<SERIES_LOOK>` | Your colour style in words |
-| `series.signature_sounds` | `<SFX_FILE>` | The whoosh, glitch and coin sounds you reuse every episode |
-| `languages.spoken` | `<LANGUAGE_1>` … | Languages spoken in your footage |
-| `languages.subtitles` | `<SUBTITLE_LANGUAGE>` | Subtitle languages to produce, e.g. `[en]` |
-| `footage.*` | `<RAW_FOOTAGE_DIR>`, `<DRONE_FOOTAGE_DIR>` | One folder per source. `{N}` becomes the episode number |
-| `working_dir` | `<WORKING_DIR>` | Where transcripts and agent outputs are saved |
-| `export_dir` | `<EXPORT_DIR>` | Final renders, subtitles and Shorts |
-| `proxy_dir` | `<PROXY_DIR>` | Resolve proxy media |
-| `lut_dir` | `<LUT_DIR>` | Your LUTs |
-| `sfx_library` | `<SFX_LIBRARY_DIR>` | Your sound-effects library |
-| `music_dirs` | `<MUSIC_DIR>` | Folders with music you're allowed to use |
-| `edit.episode_length_minutes` | – | Target length, default 12-15 |
-| `edit.max_dialogue_speed` | – | Default 1.05x |
-| `edit.memes_allowed` | – | `false` by default. `true` turns on the comedy editor |
-| `edit.export_name` | – | e.g. `"MySeries_Ep{N}_Final"` |
-| `voice_over.*` | `<VOICE_TOOL>`, `<VOICE_NAME>` | Optional AI narration |
-| `hardware.low_power_gpu` | – | `true` turns on laptop-friendly rules: proxies, and heavy effects off while editing |
+| `creator.name`, `co_creators` | `<CREATOR_NAME>`, `<CO_CREATOR_NAME>` | People on screen |
+| `series.*` | `<SERIES_NAME>`, `<SERIES_THEME_TRACK>`, `<SERIES_LOOK>` | Series identity, motifs, signature sounds |
+| `languages`, `transcription` | `<LANGUAGE_1>`, `<WHISPER_LANGUAGE>`, `<WHISPER_PROMPT>` | Spoken and subtitle languages; names and places Whisper should spell right |
+| `footage.*` | `<RAW_FOOTAGE_DIR>`, `<DRONE_FOOTAGE_DIR>` | Raw footage per source (`{N}` = episode) |
+| `episode_dir` | `<PROJECTS_DIR>` | Fast working copy per episode (`raw/`, `assets/`), deleted after publishing |
+| `working_dir`, `export_dir`, `archive_dir`, `proxy_dir` | `<WORKING_DIR>` ... | Agent outputs, renders, project backups, proxies and cache |
+| `lut_dir`, `sfx_library`, `music_dirs` | `<LUT_DIR>`, `<SFX_LIBRARY_DIR>`, `<MUSIC_DIR>` | Your LUTs, sound library and music |
+| `tools.dir` | `<TOOLS_DIR>` | Where you installed `tools/` |
+| `edit.*` | | Length, max dialogue speed (1.05x), memes on/off, versioned export name |
+| `voice_over.*` | `<VOICE_TOOL>`, `<VOICE_NAME>`, `<VO_RECORDINGS_DIR>` | Optional AI narration (licensed voices only) and where your own recordings land |
+| `hardware.low_power_gpu` | | Turns on laptop performance rules |
+| `agent.*` | | Standalone app: backend, model, MCP config, spend cap |
 
-> The agent **won't start** while any `<PLACEHOLDER>` is left. If the file is missing, it asks you for the values and writes it for you.
-> `vlog.config.yaml` is in `.gitignore`, so your real paths are never committed.
+A filled-in example for a travel series: [examples/iceland](examples/iceland).
 
-### Suggested sound library layout
+---
+
+## 7. Use it
+
+### A typical episode
 
 ```text
-<SFX_LIBRARY_DIR>/
-├── music_bgm/  risers/  transitions_whoosh/  hits_impacts/
-├── ambience/   foley/   funny_stings/        money_coins/
-├── glitch/     ui_pops/ memes_video/         memes_images_gif/
-├── stock_broll/  ai_generated/  graphics_overlays/  green_screen_vfx/
-├── thumbnails/   voice_recordings/
-├── _claim_risk/        # meme sounds and other audio that may get a copyright claim
-├── _review_or_delete/  # suspected junk, for you to decide
-└── index.csv           # file, category, source, licence notes
+You:   /vlog-editor-agent:new-episode 6
+Agent: Tools OK (Whisper large-v3 on GPU, ffmpeg nvenc). 41 clips logged, 38 transcribed (3 reused).
+       Best moments: ... What is the emotional centre of this day?
+You:   The moment we finally saw the glacier after the storm.
+You:   /vlog-editor-agent:edit-episode 6
+Agent: Beat sheet (7 beats, 13:40) with music, sound, meme and thumbnail plan. 4 lines may not fit: ...
+       STOP: approve the beat sheet?
+You:   Yes, but keep the breakfast scene.
+Agent: ... rough cut built. Retention review: 6 fixes.
+       Change list: 1) 2:14 cut repeated "chalo chalo" ... 2) 5:03 ... Go / no per item?
+You:   1 go, 2 no, rest fine.
+Agent: QA passed. Render 4K H.265 ~38 min, 21 GB free on the export drive. STOP: render?
 ```
 
-## 8. Use it
+### Good things to ask
 
-Ask in plain language:
+- "Transcribe the new clips for episode 6 and list the funniest moments."
+- "Here is my feedback list for Part 1: ..." (the Director turns it into a change list)
+- "Make three thumbnail concepts for episode 5 from the raw footage."
+- "Check the cut for duplicate dialogue and mid-sentence cuts."
+- "Build the info card: AREA OF NOTHING / No houses. No trees. Just the road."
+- "Wrap up episode 4: relink, archive the project and clean the working copy."
 
-> Edit episode 3 of my Japan trip using the travel-vlog-editor skill.
-
-> Make a beat sheet for day 5. The emotional centre is the sunrise hike.
-
-> Re-score the second half of episode 2; the music fights the dialogue.
-
-> Make Shorts and a YouTube description for the final episode 4.
-
-**What happens:**
-
-1. The agent checks your config and folders and backs up the Resolve project.
-2. It logs and transcribes the footage and builds the speech map.
-3. It asks what the emotional centre of the episode is.
-4. It shows you a **beat sheet** covering story, music, sound, effects, and any lines it suggests cutting. **Nothing is built until you say OK.**
-5. It builds the edit, score, sound and grade, then reviews the cut for retention and quality.
-6. It shows you the render-time estimate and the QA results. **Nothing renders until you say OK.**
-7. After export, it creates subtitles, Shorts and publishing assets.
-
-You can say **"stop"** at any point and it will stop.
-
-## 9. What the agent produces
-
-Agent outputs are saved under `<WORKING_DIR>/ep{N}_agents/<role>/`:
-
-| File | Made by |
-|---|---|
-| Clip log, transcript (word timestamps), speech map, moments list | Footage logger |
-| `drone_best.md` (rated drone shots) | Drone specialist |
-| Beat sheet, voice-over script, list of lines to approve | Story writer |
-| `spotting_sheet.md`, layer plan, beat grid, music cue sheet | Score composer |
-| Music and SFX credits list | Music supervisor and Sound designer |
-| Fact-check report with sources | Fact checker |
-| Retention notes with timestamps | Retention reviewer |
-| QA report | QA reviewer |
-
-Final deliverables in `<EXPORT_DIR>`:
-
-- `<EXPORT_NAME>.mp4`: 3840×2160, H.265, -14 LUFS
-- `<EXPORT_NAME>_<lang>.srt`: subtitles
-- 3-5 vertical Shorts at 1080×1920
-- Titles, thumbnail concepts, chapters, description and upload checklist
-
-### Beat sheet format
-
-Each beat lists: scene name · emotional job · intensity (1-10) · start/end time · shots and b-roll · cut rhythm and J/L-cuts · audio plan (dialogue, ambience, music layers, hit points, silences, ducking, SFX with file and source) · on-screen text · memes · effects (and why each one serves the beat) · items that need your approval.
-
-### Resolve marker colours
+### Marker colours in Resolve
 
 | Colour | Meaning |
 |---|---|
-| Cyan | Done |
+| Cyan | Done (what was changed) |
 | Yellow | Needs your decision |
-| Red | Needs manual work in the Resolve GUI |
+| Red | Needs manual GUI work (Magic Mask points, keyframes) |
 | Purple | Meme slot |
 | Blue | Voice-over slot |
 | Green | Music notes |
 
-## 10. The rules it always follows
+---
 
-1. **Never cuts mid-sentence or mid-word.** It only cuts in silences longer than 0.6 s.
-2. **Never drops a line silently.** It lists anything it wants to cut and asks you.
-3. **Dialogue speed is at most 1.05x**, and dialogue always sits on top of the mix.
-4. **Uses only licence-safe music and sounds.** No commercial songs or long rips.
-5. **Asks for your approval** on the beat sheet, every voice-over script, and before any render.
-6. **Backs up the timeline** before big changes.
-7. **Never guesses facts.** Everything on screen is verified.
-8. **Never deletes your files** without explicit permission, and checks copies before removing originals.
-9. **Never generates a real person's likeness**, and avoids copyrighted cartoon characters.
+## 8. Local tools
 
-Audio acceptance targets: **-14 LUFS integrated, true peak ≤ -1 dBTP**, dialogue 10-12 dB above music, music ducked about -14 dB under light talk and about -25 dB under dense talk or voice-over.
+```mermaid
+flowchart LR
+    RAW[(Raw clips)] --> FF[ffmpeg<br/>audio, frames, GPU proxies]
+    FF --> WH[Whisper large-v3<br/>tx.py]
+    WH --> TR[(transcript.json<br/>words + speech map)]
+    TR --> AG[Agents: story, cuts,<br/>gaps for SFX and VO]
+    FF --> FR[(Frames)]
+    FR --> CO[ComfyUI<br/>BiRefNet, IC-Light,<br/>CodeFormer, ESRGAN]
+    CO --> TM[thumbmaker.py]
+    FR --> TM
+    TM --> TH[(1280x720 thumbnail<br/>+ phone-size test)]
+    GR[graphics/<br/>info_card, story_window] --> PR[(4K ProRes 4444<br/>alpha clips)]
+    PR --> RS[Resolve timeline]
+```
 
-## 11. Inside the skill (file by file)
+| Tool | Command |
+|---|---|
+| Transcribe | `whisper/env/Scripts/python whisper/tx.py out.json --lang hi --prompt "names, places" clip.mp4 [clip2.mp4@0-90] [--en]` |
+| Thumbnail | `venv/Scripts/python thumbnails/thumbmaker.py job.json` ([example](tools/thumbnails/example_job.json)) |
+| Pro relight / cut-out | start ComfyUI, then `venv/Scripts/python thumbnails/comfy_person.py persons.json` |
+| Info card | `venv/Scripts/python graphics/info_card.py --label "Fun fact" --text "..." --out card.mov` |
+| Story window | `venv/Scripts/python graphics/story_window.py --out <folder>` |
+| Health check | `python healthcheck.py [whisper thumbnails graphics comfyui ffmpeg gpu]` |
 
-The skill uses **progressive disclosure**: the agent always reads `SKILL.md`, but opens a reference file only when the current step needs it. This keeps the agent focused and saves tokens.
+(`bin/` instead of `Scripts/` on macOS and Linux.) Full guide: [tools/README.md](tools/README.md). The agents' rules for these tools are in [references/local-tools.md](skills/travel-vlog-editor/references/local-tools.md): reuse existing transcripts, one heavy GPU job at a time, hidden windows on Windows, and rebuild every venv after a Python upgrade.
 
-| File | What's in it | Read by |
-|---|---|---|
-| [`SKILL.md`](skills/travel-vlog-editor/SKILL.md) | Config loading, hard rules, team and flow, sync loop, story principles, beat sheet format, final checklist | Every agent |
-| [`assets/vlog.config.example.yaml`](skills/travel-vlog-editor/assets/vlog.config.example.yaml) | The placeholder config template | You, once |
-| [`references/agents.md`](skills/travel-vlog-editor/references/agents.md) | Detailed job description for all 19 roles | The Director, when briefing an agent |
-| [`references/score-and-sound.md`](skills/travel-vlog-editor/references/score-and-sound.md) | Spotting, layer stack, key and tempo checks, music editing, emotion tools and sound map, leitmotifs, dialogue-first mix, sourcing and licences, voice-over rules | Composer, Music supervisor, Sound designer, AI generator |
-| [`references/color-and-delivery.md`](skills/travel-vlog-editor/references/color-and-delivery.md) | HDR pipeline, grading node order, shot matching, 4K/UHD standard, low-power GPU rules, pre-render checklist, marker colours | Colourist, Pipeline engineer, QA |
-| [`references/effects-toolkit.md`](skills/travel-vlog-editor/references/effects-toolkit.md) | How to choose effects, a trend check, and the library (text tricks, masking, transitions, speed, graphics, audio pairings) with Resolve methods and quality checks | VFX artist, Editor, Comedy editor |
-| [`references/resolve-automation.md`](skills/travel-vlog-editor/references/resolve-automation.md) | Scripting API quirks (timelines, clip gain, stills, Magic Mask limits) and file and library management | Pipeline engineer |
+---
 
-## 12. Customising for your own style
+## 9. Local LLM as the brain
 
-- **Your look:** describe it in `series.look`, put your LUTs in `<LUT_DIR>`, and the Colourist will match it.
-- **Your sound identity:** set `series.theme_track`, `series.leitmotifs` and `series.signature_sounds`. The same whoosh, glitch, coin and laugh families make episodes feel like one series.
-- **Comedy:** set `edit.memes_allowed: true` to turn on the Meme and comedy editor.
-- **Length and pace:** change `episode_length_minutes` and `max_dialogue_speed`.
-- **Laptop editing:** keep `hardware.low_power_gpu: true` so heavy effects stay off until the final render.
-- **Deeper changes:** edit the reference files in your copy. For example, add your own effects to `effects-toolkit.md` or change the loudness targets in `score-and-sound.md`.
-- **Other genres:** copy `skills/travel-vlog-editor` to a new folder (e.g. `cooking-vlog-editor`), rename the `name:` field, and adjust the story principles.
+The agents can think with a local model instead of Claude, because Ollama (0.14+) and LM Studio (0.4.1+) serve the Anthropic Messages API.
 
-## 13. Worked example: Iceland
+```bash
+ollama pull qwen3-coder
+vlog-agent edit 6 --project . --backend ollama --model qwen3-coder
+```
 
-[`examples/iceland/`](examples/iceland) shows the skill tuned for a multi-day Iceland road trip with two phones and a drone:
+```mermaid
+flowchart LR
+    A[Claude Code or vlog-agent] -->|ANTHROPIC_BASE_URL| B{backend}
+    B -->|claude| C[Claude API]
+    B -->|ollama :11434| D[Ollama]
+    B -->|lmstudio :1234| E[LM Studio]
+    B -->|custom| F[Any Anthropic-compatible server]
+```
 
-- **Look:** cool teal shadows, warm skin, muted greens, soft roll-off, print film at about 40%
-- **Story patterns:** acts per day, hook-as-question, and a missed aurora handled as a real sad beat followed by a lift
-- **Voice-over:** Icelandic place names (Möðrudalur, Grjótagjá, Dimmuborgir and others) pronounced naturally via the style prompt
-- **Effects:** titles behind mountain ridges, stop-by-stop map hops, a Yule Lads poster montage, and cost cards with dated exchange rates
-- **Sound:** waterfalls, wind and snow footsteps as the world layer, and near-silence before big reveals
+Be realistic: story judgement and tool calling across 20 agents are much stronger on Claude, and a capable local model needs roughly 16-24 GB of video memory, which a laptop GPU shared with Resolve doesn't have. The recommended setup is **Claude as the brain, media tools local**. Full guide, Claude Code settings and troubleshooting: [docs/local-llm.md](docs/local-llm.md).
 
-Copy its `vlog.config.yaml` as a starting point and replace the placeholders.
+---
 
-## 14. Privacy
+## 10. What the agents produce
 
-- The skill files contain **no personal data**. Everything specific to you is a `<PLACEHOLDER>` in `vlog.config.yaml`.
-- Your real `vlog.config.yaml` is **git-ignored**.
-- The CI check (`scripts/validate_skills.py`) **fails any PR** that adds absolute drive or home-folder paths.
-- The agent asks before downloading sounds, generating voice-overs, deleting files or rendering.
+Everything goes to `<WORKING_DIR>/ep{N}_agents/<role>/`:
 
-## 15. FAQ and troubleshooting
+| Output | From |
+|---|---|
+| `pipeline/status.md`, `timeline_<date>.json` | Pipeline engineer |
+| `footage-logger/clip_log.csv`, `transcript.json`, `moments.md` | Footage logger |
+| `drone/drone_best.md` | Drone specialist |
+| `story/beat_sheet.md`, `vo_script.md`, `approval_list.md` | Story writer |
+| `fact-check/claims.md` | Fact checker |
+| `score/spotting_sheet.md`, `beat_grid.json`, `cue_sheet.csv` | Score composer |
+| `music/credits.md`, `sound/credits.md`, `sound/loudness_report.md` | Music supervisor, Sound designer |
+| `memes/joke_list.md`, `vfx/effects_plan.md`, `ai/generated_items.md` | Comedy, VFX, AI generator |
+| `retention/review.md`, `qa/report.md` | Reviewers |
+| `<EXPORT_NAME>_<lang>.srt`, Shorts, thumbnails, `publish/package.md` | Delivery agents |
 
-**Does it work with the free version of DaVinci Resolve?**
-Partly. The free version has no external scripting, Magic Mask, Super Scale or Voice Isolation. The agent can still plan the beat sheet, cue sheets, mix targets, subtitles and packaging, and you build the edit by hand.
+**Beat sheet format**: scene, emotional job, intensity 1-10, start/end, shots and b-roll, cut rhythm and J/L-cuts, audio plan (dialogue, ambience, music layers, hit points, silences, ducking, SFX with file and source), on-screen text, memes, effects with the reason for each, items needing approval.
 
-**The agent says placeholders remain.**
-Open `vlog.config.yaml` and search for `<`. Every value in angle brackets needs a real value.
+---
 
-**Resolve freezes during editing.**
-Set `hardware.low_power_gpu: true`. The agent then uses proxies, turns off noise reduction and halation while editing, and turns them back on before render. If Resolve freezes, the agent stops and waits for you to restart it.
+## 11. The rules it always follows
 
-**Media goes offline after moving files.**
-The Pipeline engineer relinks clips after every move. If something slips through, ask: *"check for offline media and relink"*.
+The full list is in [SKILL.md](skills/travel-vlog-editor/SKILL.md#1-hard-rules-every-agent-every-episode). The most important:
 
-**Will I get copyright claims?**
-The skill only uses your footage, licence-safe music (your folders, then the YouTube Audio Library, Pixabay, CC-BY or generated) and keeps a credits list per episode. Meme sounds are off by default. When you turn them on, they're kept in a separate `_claim_risk` folder.
+- **Never cuts mid-sentence or mid-word.** Cuts only in silences longer than 0.6 s.
+- **Never removes anything silently.** Lines, scenes, music, text, effects: all go on a numbered change list first, and only "go" items are applied.
+- **Two hard stops**: the beat sheet, and every render (including test renders).
+- **Dialogue first**: at most 1.05x speed, always on top of the mix, no SFX or laugh over a word, duplicate dialogue removed.
+- **Honest content**: every fact verified with a source; places and distances match where you really were; no real person's likeness generated; no commercial songs.
+- **Safe with your files**: backups before big changes, ripple edits from the end backwards, versioned exports never overwritten, no deletions without your OK.
+- **Checks the real thing**: verifies on full-quality media and in the exported file, not just proxies; diffs the timeline before every session and render so your own manual edits are never undone.
 
-**Can it edit in languages other than English?**
-Yes. List them in `languages.spoken`. Transcripts, speech gaps and subtitles work in any language your speech-to-text tool supports, and subtitles are translated naturally rather than word for word.
+---
 
-**Can I use only part of it, e.g. just the sound design?**
-Yes. Ask for that step directly, for example *"Make a spotting sheet and cue list for this timeline"*, and the agent loads only the sound reference.
-
-## 16. Repository layout
+## 12. Repository layout
 
 ```text
 .
 ├── .claude-plugin/
-│   └── marketplace.json            # Claude Code plugin marketplace
-├── .github/
-│   ├── agents/
-│   │   └── travel-vlog-editor.agent.md   # GitHub Copilot custom agent
-│   ├── copilot-instructions.md     # Copilot repo instructions
-│   └── workflows/
-│       ├── validate.yml            # checks skills + marketplace on every push/PR
-│       └── release.yml             # builds the skill zip on version tags
-├── skills/
-│   └── travel-vlog-editor/
-│       ├── SKILL.md
-│       ├── assets/vlog.config.example.yaml
-│       └── references/
-│           ├── agents.md
-│           ├── score-and-sound.md
-│           ├── color-and-delivery.md
-│           ├── effects-toolkit.md
-│           └── resolve-automation.md
-├── examples/
-│   └── iceland/                    # worked example (README + config)
-├── scripts/
-│   ├── validate_skills.py          # spec + personal-data checks
-│   └── package_skills.sh           # builds dist/<skill>.zip
-├── AGENTS.md                       # instructions for any coding agent
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── LICENSE
-└── README.md
+│   ├── plugin.json            # Claude Code plugin manifest (+ icon.png)
+│   └── marketplace.json       # lets you /plugin marketplace add this repo
+├── agents/                    # director + 19 specialist subagents (generated)
+├── commands/                  # /edit-episode, /new-episode, /tools-check, /init-config
+├── skills/travel-vlog-editor/
+│   ├── SKILL.md               # the Director: setup, hard rules, flow, story principles
+│   ├── assets/vlog.config.example.yaml
+│   └── references/            # loaded only when a role needs them
+│       ├── agents.md               role descriptions
+│       ├── editing-lessons.md      craft rules learned from real feedback
+│       ├── score-and-sound.md      score, sound design, voice-over
+│       ├── color-and-delivery.md   grading, 4K, pre-render checklist
+│       ├── effects-toolkit.md      effects and how to build them in Resolve
+│       ├── resolve-automation.md   episode setup, proxies, scripting notes
+│       ├── local-tools.md          Whisper, ComfyUI, thumbmaker, Tools keeper
+│       └── thumbnails.md           thumbnail theory and checklist
+├── tools/                     # local tools kit + installers + healthcheck
+│   ├── whisper/  thumbnails/  comfyui/  graphics/
+│   └── install.bat  install.sh  healthcheck.py  TOOLS.md.template
+├── app/                       # standalone vlog-agent app (Claude Agent SDK)
+├── docs/local-llm.md          # running on Ollama / LM Studio
+├── examples/iceland/          # worked example for a road-trip series
+├── .github/                   # Copilot instructions, vlog-director agent, CI
+├── scripts/                   # build_agents.py, validate_skills.py, package_skills.sh
+└── AGENTS.md  CHANGELOG.md  CONTRIBUTING.md  LICENSE
 ```
 
-## 17. Contributing
+---
 
-Contributions are welcome: new effects, better mix presets, new examples, or new skills for other genres such as cooking, tech reviews or wedding films.
+## 13. Customising
 
-1. Fork the repo and create a branch.
-2. Make your change and keep personal data as `<PLACEHOLDERS>`.
-3. Run `python3 scripts/validate_skills.py`.
-4. Add a line to [`CHANGELOG.md`](CHANGELOG.md) and open a pull request.
+- **Your style**: put your look, theme track, motifs and signature sounds in `vlog.config.yaml`. Add your own lessons to `references/editing-lessons.md`.
+- **A role**: edit its entry in `scripts/build_agents.py` (job, tools, model, references), then run `python3 scripts/build_agents.py`.
+- **A new tool**: add a subfolder in `tools/`, a check in `healthcheck.py`, a line in `TOOLS.md.template` and in `references/local-tools.md`.
+- **Another kind of series** (daily vlogs, food, reviews): copy `examples/iceland` to `examples/<your-series>` and adapt the story patterns.
+- **Models per role**: `model:` in the role table (`inherit`, `sonnet`, `opus`, `haiku`, or a full model ID).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for details. Releases are tagged `vX.Y.Z`. Pushing a tag builds the Claude.ai zip automatically.
+---
 
-## 18. License
+## 14. Privacy and safety
 
-[MIT](LICENSE). You're free to use, modify and share these skills, including commercially, as long as you keep the license notice.
+- No personal data in this repo: names, paths, voices and channels are placeholders. `scripts/validate_skills.py` blocks absolute paths, home folders and known personal names in every file, and CI runs it on every push.
+- Your `vlog.config.yaml`, tool environments, models, transcripts and logs are git-ignored.
+- Footage, transcripts and thumbnails are processed by local tools on your computer. With the Claude backend, the text the agents read (transcripts, plans, file lists) is sent to Claude; with a local LLM nothing leaves your machine.
+- The agents ask before deleting, downloading, rendering, generating paid content or uploading anything.
+- Use only voices, music and images you own or are licensed to use. Check the licences of the local models before commercial use (see [tools/README.md](tools/README.md)).
+
+---
+
+## 15. FAQ and troubleshooting
+
+**The agents say placeholders remain.** Run `/vlog-editor-agent:init-config` or fill in `vlog.config.yaml`; the error lists every key.
+
+**Transcription is very slow.** Run `tools-check`: if `whisper` shows `cuda 0`, the GPU libraries are missing; re-run `tools/whisper/install.bat`. Close Resolve's Color page while transcribing, and leave `--en` off unless you need English.
+
+**Whisper broke after a Python update.** Expected: venvs are tied to their Python. Re-run the install scripts; the Tools keeper does this for you and tells you.
+
+**Resolve froze.** The agents stop sending commands and wait. Restart Resolve, reload the project (not "Untitled Project"), then continue. Keep NR, Halation and face refinement off on the edit timeline on a laptop GPU.
+
+**Wrong footage shows up in the timeline.** A proxy is linked to the wrong clip. Ask the Pipeline engineer to verify proxy names; it relinks them.
+
+**A title disappeared.** Text-behind-subject titles depend on a Magic Mask, which can be lost after a restart. The VFX artist checks them after restarts and before every render; re-click the mask points in the Color page (red marker).
+
+**Can it upload to YouTube?** It prepares everything (titles, description, chapters, subtitles, thumbnails) and an upload checklist. It never publishes without your explicit go.
+
+**Does it work without DaVinci Resolve Studio?** Planning, transcripts, beat sheets, music plans, thumbnails, subtitles and packaging work anywhere. Timeline automation needs Resolve Studio's scripting API.
+
+---
+
+## 16. Contributing and licence
+
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the checks in [AGENTS.md](AGENTS.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+MIT licence: see [LICENSE](LICENSE). Local models and fonts used by `tools/` have their own licences.

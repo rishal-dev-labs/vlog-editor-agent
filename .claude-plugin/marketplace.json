@@ -1,23 +1,19 @@
 {
-  "name": "vlog-editor-skills",
-  "owner": {
-    "name": "vlog-editor-skills contributors"
-  },
+  "name": "vlog-editor-agent",
+  "owner": { "name": "devrishal-organisation" },
   "metadata": {
-    "description": "Agent skills for story-first vlog post-production in DaVinci Resolve.",
-    "version": "1.0.0"
+    "description": "Story-first vlog post-production agent team for DaVinci Resolve.",
+    "version": "2.0.0"
   },
   "plugins": [
     {
-      "name": "travel-vlog-editor",
-      "description": "Story-first post-production for travel and daily-life vlogs in DaVinci Resolve: beat sheets, dialogue-safe cuts, layered score, sound design, grading, captions and Shorts.",
-      "version": "1.0.0",
+      "name": "vlog-editor-agent",
+      "description": "Director + 19 specialist subagents for planning, editing, scoring, grading, reviewing, thumbnailing and publishing vlog episodes in DaVinci Resolve, with local Whisper, ComfyUI and thumbnail tools.",
+      "version": "2.0.0",
       "source": "./",
-      "strict": false,
       "license": "MIT",
-      "keywords": ["video-editing", "davinci-resolve", "vlog", "youtube", "sound-design"],
-      "category": "media",
-      "skills": ["./skills/travel-vlog-editor"]
+      "keywords": ["video-editing", "davinci-resolve", "vlog", "youtube", "agents"],
+      "category": "media"
     }
   ]
 }

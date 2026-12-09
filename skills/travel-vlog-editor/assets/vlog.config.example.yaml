@@ -1,16 +1,16 @@
-# vlog.config.yaml — copy this file to your project root as `vlog.config.yaml`
-# and replace every <PLACEHOLDER>. The skill refuses to start while placeholders remain.
-# {N} is replaced with the episode number.
+# vlog.config.yaml - copy this file to your project root as `vlog.config.yaml`
+# and replace every <PLACEHOLDER>. The agent refuses to start while placeholders remain.
+# {N} is replaced with the episode number. Use forward slashes in paths, also on Windows.
 
 creator:
-  name: <CREATOR_NAME>            # how the editor refers to you
+  name: <CREATOR_NAME>            # how the agent refers to you
 co_creators:                      # people who regularly appear or film (optional)
   - name: <CO_CREATOR_NAME>
 
 series:
   name: <SERIES_NAME>             # e.g. "<COUNTRY> Trip"
   episode_unit: day               # day | location | part
-  theme_track: <SERIES_THEME_TRACK>   # licence-safe track used for openings, maps, next-episode tease
+  theme_track: <SERIES_THEME_TRACK>   # licence-safe track for openings, maps, next-episode tease
   look: <SERIES_LOOK>             # e.g. "cool teal shadows, warm skin, muted greens, soft roll-off"
   leitmotifs:                     # recurring musical/sound motifs (optional)
     - <MOTIF_NAME>: <WHEN_TO_USE>
@@ -20,8 +20,12 @@ series:
     coin: <SFX_FILE>
 
 languages:
-  spoken: [<LANGUAGE_1>, <LANGUAGE_2>]
-  subtitles: [<SUBTITLE_LANGUAGE>]   # e.g. [en]
+  spoken: [<LANGUAGE_1>, <LANGUAGE_2>]   # e.g. [hi, en]
+  subtitles: [<SUBTITLE_LANGUAGE>]       # e.g. [en]
+
+transcription:                    # used by tools/whisper/tx.py
+  language: <WHISPER_LANGUAGE>    # main spoken language code, e.g. hi
+  prompt: "<WHISPER_PROMPT>"      # topic words and place/person names so they are spelled right
 
 footage:                          # one entry per source; delete the ones you don't use
   main_phone: <RAW_FOOTAGE_DIR>/main_phone/ep{N}
@@ -30,24 +34,38 @@ footage:                          # one entry per source; delete the ones you do
   drone: <DRONE_FOOTAGE_DIR>/ep{N}
   hdr_phone_footage: true         # Rec.2100 ST2084 phone clips -> colour-managed HDR pipeline
 
-working_dir: <WORKING_DIR>        # transcripts, agent outputs, generated assets
+episode_dir: <PROJECTS_DIR>/<SERIES_NAME> Ep{N}   # active working copy: raw/ + assets/ (fast internal drive)
+working_dir: <WORKING_DIR>        # transcripts, agent outputs, timeline dumps
 export_dir: <EXPORT_DIR>          # final renders, subtitles, Shorts
-proxy_dir: <PROXY_DIR>
+archive_dir: <ARCHIVE_DIR>        # long-term .drp project backups (e.g. an external drive)
+proxy_dir: <PROXY_DIR>            # proxies + render cache
 lut_dir: <LUT_DIR>
 sfx_library: <SFX_LIBRARY_DIR>    # see references/score-and-sound.md for suggested category folders
 music_dirs:
   - <MUSIC_DIR>
 
+tools:
+  dir: <TOOLS_DIR>                # local tools folder installed from the repo's tools/ (TOOLS.md inside)
+  gpu: nvidia                     # nvidia | apple | none  (proxies and Whisper pick the encoder/device from this)
+
 edit:
   episode_length_minutes: [12, 15]
   max_dialogue_speed: 1.05
-  memes_allowed: false            # true allows short meme clips/sounds in the claim-risk folder
-  export_name: "<SERIES_NAME>_Ep{N}_Final"
+  memes_allowed: false            # true allows short meme clips/sounds from the claim-risk folder
+  export_name: "<SERIES_NAME>_Ep{N}_v{VERSION}"   # every render gets a new version; approved exports are never overwritten
 
-voice_over:                       # optional AI narration
-  tool: <VOICE_TOOL>              # e.g. a TTS / voice-clone service you are licensed to use
+voice_over:                       # optional
+  tool: <VOICE_TOOL>              # a TTS / voice-clone service you are licensed to use, or "none"
   voices:
-    default: <VOICE_NAME>
+    default: <VOICE_NAME>         # only voices you own or are licensed for
+  recordings_dir: <VO_RECORDINGS_DIR>   # where your own voice-memo recordings land
 
 hardware:
   low_power_gpu: true             # turns on the performance rules (proxies, NR off while editing)
+
+agent:                            # optional: used by the standalone app (app/), ignored elsewhere
+  backend: claude                 # claude | ollama | lmstudio | custom  (see docs/local-llm.md)
+  model:                          # required for local backends, e.g. qwen3-coder or gpt-oss:20b
+  base_url:                       # only for backend: custom (an Anthropic-compatible endpoint)
+  mcp_config:                     # optional path to an .mcp.json with your DaVinci Resolve / voice MCP servers
+  max_budget_usd:                 # optional spend cap per run (Claude backend)

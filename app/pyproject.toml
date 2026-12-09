@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vlog-editor-agent"
+version = "2.0.0"
+description = "Standalone terminal app for the vlog post-production agent team (Claude Agent SDK), with Claude or a local LLM as the brain."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["claude-agent-sdk>=0.2", "pyyaml>=6"]
+
+[project.scripts]
+vlog-agent = "vlog_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vlog_agent"]

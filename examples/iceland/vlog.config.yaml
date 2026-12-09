@@ -26,30 +26,41 @@ languages:
   spoken: [<LANGUAGE_1>, English]
   subtitles: [en]
 
+transcription:
+  language: <WHISPER_LANGUAGE>
+  prompt: "Iceland, Akureyri, Hverir, Dimmuborgir, Myvatn, Godafoss, Skogafoss, sulphur, lava, aurora"
+
 footage:
   main_phone: <RAW_FOOTAGE_DIR>/main_phone/day{N}
   second_phone: <RAW_FOOTAGE_DIR>/second_phone/day{N}
   drone: <DRONE_FOOTAGE_DIR>/day-{N}
   hdr_phone_footage: true
 
+episode_dir: <PROJECTS_DIR>/Iceland Day {N}
 working_dir: <WORKING_DIR>
 export_dir: <EXPORT_DIR>
+archive_dir: <ARCHIVE_DIR>
 proxy_dir: <PROXY_DIR>
 lut_dir: <LUT_DIR>
 sfx_library: <SFX_LIBRARY_DIR>
 music_dirs:
   - <MUSIC_DIR>
 
+tools:
+  dir: <TOOLS_DIR>
+  gpu: nvidia
+
 edit:
   episode_length_minutes: [12, 15]
   max_dialogue_speed: 1.05
   memes_allowed: true
-  export_name: "Iceland_Day{N}_Final"
+  export_name: "Iceland_Day{N}_v{VERSION}"
 
 voice_over:
   tool: <VOICE_TOOL>
   voices:
     default: <VOICE_NAME>
+  recordings_dir: <VO_RECORDINGS_DIR>
 
 hardware:
   low_power_gpu: true

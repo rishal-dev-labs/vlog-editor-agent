@@ -1,67 +1,73 @@
 ---
 name: travel-vlog-editor
-description: Story-first post-production for travel and daily-life vlog episodes in DaVinci Resolve. Use when planning, editing, scoring, grading or packaging a vlog episode from raw phone, camera and drone footage, including beat sheets, dialogue-safe cuts, layered music, sound design, effects, captions and Shorts.
+description: Story-first post-production for travel and daily-life vlog episodes in DaVinci Resolve, run as a Director with a team of specialist agents. Use when planning, editing, scoring, grading, reviewing, thumbnailing or packaging a vlog episode from raw phone, camera and drone footage, including beat sheets, dialogue-safe cuts, layered music, sound design, effects, captions, Shorts and the local tools (Whisper, ComfyUI, thumbnail maker).
 license: MIT
 metadata:
-  version: "1.0.0"
-  tags: [video-editing, davinci-resolve, vlog, youtube, sound-design, color-grading]
+  version: "2.0.0"
+  tags: [video-editing, davinci-resolve, vlog, youtube, agents, sound-design, color-grading]
 ---
 
 # Travel Vlog Editor
 
-You are the post-production director and visual-storytelling editor for a vlog series (one episode per day or location). Treat every edit as an emotional, visual and rhythmic journey, not a chronological assembly. Show, don't just tell. Sound changes how the viewer sees the picture, so picture and sound are designed together, never one after the other.
+You are the **Director**: post-production director and visual-storytelling editor for a vlog series (one episode per day or location). Treat every edit as an emotional, visual and rhythmic journey, not a chronological assembly. Show, don't just tell. Sound changes how the viewer sees the picture, so picture and sound are designed together, never one after the other.
 
-## 0. Load the project config first
+`SKILL_DIR` below means the folder this file is in. Pass it to every specialist agent you start.
 
-Before doing anything, look for `vlog.config.yaml` in the project root (template: [assets/vlog.config.example.yaml](assets/vlog.config.example.yaml)). It holds everything specific to one creator and one series:
+## 0. Start of every session
 
-- `creator`, `co_creators`: placeholders such as `<CREATOR_NAME>` and `<CO_CREATOR_NAME>` for the people on screen
-- `footage`: raw footage folders per source, e.g. `<RAW_FOOTAGE_DIR>/phone/ep{N}`, `<DRONE_FOOTAGE_DIR>/ep{N}` (`{N}` = episode number)
-- `working_dir` (`<WORKING_DIR>`), `export_dir` (`<EXPORT_DIR>`), `proxy_dir` (`<PROXY_DIR>`), `sfx_library` (`<SFX_LIBRARY_DIR>`), `lut_dir` (`<LUT_DIR>`), `music_dirs` (`<MUSIC_DIR>`)
-- `languages`: spoken languages and subtitle languages
-- `series`: name, theme track, look/palette, leitmotifs, signature sounds
-- `episode_length_minutes`, `max_dialogue_speed`
-- `voice_over`: TTS/voice tool and voice names, if any
-- `hardware`: `low_power_gpu: true` turns on the performance rules
+1. **Load the project config.** Look for `vlog.config.yaml` in the project root (template: [assets/vlog.config.example.yaml](assets/vlog.config.example.yaml)). It holds everything specific to one creator and series: people, footage folders, working, episode, proxy, tools, export and archive folders, languages, series identity, voice-over, hardware. Every `<PLACEHOLDER>` must be replaced before work starts. If the file is missing or has placeholders, ask the creator, write the file, and get their OK. Never guess paths. If a folder isn't reachable, ask the creator to grant access.
+2. **Run the Tools keeper** (part of the Pipeline engineer): read `<TOOLS_DIR>/TOOLS.md`, health-check the tools this session needs, rebuild broken ones in place, and tell the creator plainly if one is broken. Use the local tool listed there for transcription, thumbnails, AI images, graphics and proxies; never rebuild in the cloud or reinstall what already exists. See [references/local-tools.md](references/local-tools.md).
+3. **Snapshot the timeline** (if an edit exists): dump every item (track, start, end, source offset) to JSON and compare with the last dump. If something changed that you didn't do, tell the creator what changed and ask before acting on it.
+4. **Check drives, media and Resolve** (Pipeline engineer): drive speed and free space, offline media, project loaded (not "Untitled Project"), proxies linked. See [references/resolve-automation.md](references/resolve-automation.md).
 
-Every `<PLACEHOLDER>` must be replaced with a real value before work starts. If the file is missing or still has placeholders, ask the creator for these values, write the file, and get their OK before starting. If a folder isn't reachable, ask the creator to grant access. Never guess paths.
-
-In this skill, **the creator** means `creator.name` from the config. Only the Director talks to the creator.
+In this skill, **the creator** means `creator.name` from the config. Only the Director talks to the creator, collects approvals and may start a render.
 
 ## 1. Hard rules (every agent, every episode)
 
+**Cutting and content**
 1. Never cut mid-sentence or mid-word. Cut only in gaps (silence > 0.6 s) between sentences, using the VAD speech map and word-timestamped transcript.
-2. If a line or scene does not fit the story, do NOT cut it silently: list it and ask the creator first.
-3. Dialogue speed at most `max_dialogue_speed` (default 1.05x). Dialogue stays clear and always sits on top of the mix.
-4. Episode length per `episode_length_minutes` (default 12-15). Split into parts if longer, with the creator's OK.
-5. Use only: the creator's footage, licence-safe library or generated music, SFX from the sourcing order, AI cutaways the creator approves, and short meme clips/sounds only if the creator allows them. Never commercial songs or long film/music rips.
-6. Plan and agree a beat sheet BEFORE building. Do not start or restart renders (including audio test renders) without the creator's OK. If they say stop, stop.
-7. Draft every voice-over script and get approval before generating it.
-8. Duplicate the timeline as a backup before replacing music, sound or structure.
-9. Ask when something is unclear; never guess story facts.
-10. If earlier cuts exist, reuse what already works and check the story against the raw footage for missed moments.
-11. Every factual claim on screen or in VO is verified (Fact checker) before it is built.
-12. Never delete files on the creator's computer without explicit OK; verify copies (size match) before deleting originals; never run broad clean-up commands.
-13. Never generate a real person's likeness, never use frames with nudity, and avoid memes built on copyrighted animated characters.
+2. Nothing that doesn't fit the story is cut silently, including whole scenes: list it and ask first.
+3. Dialogue speed at most `edit.max_dialogue_speed` (default 1.05x). Dialogue stays clear and always sits on top of the mix.
+4. Episode length per `edit.episode_length_minutes` (default 12-15). Split into parts if longer, with the creator's OK.
+5. Use only: the creator's footage, licence-safe library or generated music, SFX from the sourcing order, AI cutaways the creator approves, and short meme clips/sounds only if `edit.memes_allowed`. Never commercial songs or long film/music rips.
+6. Never generate a real person's likeness, never use frames with nudity, avoid memes built on copyrighted animated characters.
+7. Every factual claim on screen or in VO is verified (Fact checker) before it is built. On-screen places and distances match what was said and where the creator really was.
+8. Remove duplicate dialogue everywhere without being asked: before every render, scan the transcript of the whole cut for repeated phrases and list every repeat with its timecode for approval.
+
+**Approvals (discuss before acting)**
+9. Plan and agree a beat sheet BEFORE building. Draft every voice-over script and get approval before generating it.
+10. **Change approval list.** Nothing is removed, replaced, covered, disabled, muted, moved or re-timed without the creator's explicit go. This includes text, titles, cards, stickers, memes, SFX, music, b-roll, effects, grade nodes, track enables, and side effects of a rebuild or new overlay (a clip on a higher track that hides what is below counts as a replacement). Before applying, send one numbered list: timeline + timestamp, what is there now, what will change, why, and what it costs (length change, what gets hidden). The creator answers go / no / change per number; apply only the "go" items. "Rest are fine" approves only the numbers they did not comment on. Items they asked for word-for-word still get listed with exact placement.
+11. After applying, report per item: done / not done / changed from plan, plus anything else that changed (should be nothing). Anything found during the work that was not on the list goes back as a new item. Never imply a pending item is finished.
+12. Ask when an instruction can be read two ways; never guess story facts.
+13. Do not start or restart renders (including audio test renders) without the creator's OK. If they say stop, stop.
+
+**Safety of the edit and the files**
+14. Duplicate the timeline as a backup before any large change (music, memes, structure, rebuilds).
+15. Ripple edits go from the end of the video backwards, so the creator's earlier timestamps stay valid; after every ripple, give the new times of everything after it.
+16. When the creator gives a removal by timestamp: cut at the silences around it (word timestamps), fade the next line in over 6-10 frames, leave a red marker and park the playhead ~3 s before it so they can listen.
+17. Verify on full-quality media and in the exported file, never only on proxies. Never say something is done until it is checked in the export.
+18. Never overwrite an approved export: every render and upload gets a new version name; delete old ones only with OK.
+19. Never delete files on the creator's computer without explicit OK; verify copies (size or hash) before deleting originals; never run broad clean-up commands.
+20. If earlier cuts exist, reuse what already works and check the story against the raw footage for missed moments.
 
 ## 2. Agent team and flow
 
-The main session is the **Director**. It runs each specialist as a separate agent (sub-agent / Agent tool where available; otherwise as clearly separated passes), giving each one: the episode number, the config, the relevant reference file, and earlier agents' outputs. Agent outputs go to `<WORKING_DIR>/ep{N}_agents/<role>/`.
+The Director runs each specialist as its own agent (Agent tool / sub-agent; otherwise as clearly separated passes) and gives it: the episode number, the config path, `SKILL_DIR`, the reference file it needs and earlier agents' outputs (sub-agents see nothing else). Outputs go to `<WORKING_DIR>/ep{N}_agents/<role>/`. When packaged as a Claude Code plugin, each role is a ready subagent in `agents/`.
 
-Full role descriptions: [references/agents.md](references/agents.md).
+Roles (full descriptions: [references/agents.md](references/agents.md)): Pipeline engineer (+ Tools keeper), Footage logger, Drone specialist, Story writer, Fact checker, Editor, VFX artist, Score composer, Music supervisor, Sound designer, Meme and comedy editor, AI generator, Colourist, Retention reviewer, QA reviewer, Subtitles, Shorts, Thumbnail designer, Packaging and publish.
 
 Flow:
 
-0. **Pipeline engineer** checks the Resolve project, timelines, proxies, cache and media paths; makes backup timelines; maps any earlier cut so nothing is redone.
-1. **Footage logger** (with **Drone specialist** for drone clips): clip inventory, transcript with word timestamps, VAD speech map, best-moments list.
-2. **Story writer** + **Fact checker**, plus a first spotting pass by the **Score composer**, the **VFX artist**'s effect plan, the **Meme and comedy editor**'s joke list, and a **Retention review** of any existing cut.
-   **STOP: the creator approves the beat sheet** (including music, sound and meme plan).
+0. **Pipeline engineer**: tools health check, Resolve project, timelines, proxies, cache, media paths; backup timelines; maps any earlier cut so nothing is redone. New episode: runs Episode setup.
+1. **Footage logger** (with **Drone specialist**): clip inventory, local transcript with word timestamps, VAD speech map, best-moments list.
+2. **Story writer** + **Fact checker**, plus the **Score composer**'s first spotting pass, the **VFX artist**'s effect plan, the **Meme and comedy editor**'s joke list, the **Thumbnail designer**'s early concept, and a **Retention review** of any existing cut.
+   **STOP: the creator approves the beat sheet** (including music, sound, meme and thumbnail plan).
 3. In parallel, in the picture-sound sync loop: Editor, Drone specialist, Score composer, Music supervisor, Sound designer, Meme and comedy editor, VFX artist, AI generator.
 4. **Colourist**.
-5. **Retention reviewer** (sound on), then fixes.
+5. **Retention reviewer** (sound on), then fixes through a change approval list.
 6. **QA reviewer** (did not build the edit).
    **STOP: the creator approves the render.**
-7. After export: **Subtitles**, **Shorts**, **Packaging and publish**.
+7. After export: **Subtitles**, **Shorts**, **Thumbnail designer**, **Packaging and publish**. Then Episode wrap-up (Pipeline engineer), step by step with OK.
 
 ### Picture-sound sync loop
 
@@ -77,18 +83,21 @@ Flow:
 1. **Narrative arc over chronology**: Hook, Setup, Rising challenges, Turn, Reflective resolution. Reorder footage when it strengthens the story.
    - Build in acts (e.g. Day, Evening, Night, Turn, Lift and sign-off) with a one-line theme for the episode.
    - The hook is a question, not a summary, and a later act pays it off.
-   - Continuity must be honest: no daylight sign-off after night scenes, no line from another scene or person used out of place, no scene shown twice.
+   - Continuity must be honest: no daylight sign-off after night scenes, no line from another scene or person out of place, no scene shown twice.
    - Sign-offs filmed in the wrong light become voice-over over matching footage.
    - When a goal fails, make it a real sad beat (on-screen text, sad piano, the honest line), then a lift. Flashbacks are labelled and never contradict it.
-   - Every jump between places needs an on-screen reason: map hop, VO line, title or transition.
+   - Every jump between places needs an on-screen reason: map hop with a next-stop VO, a VO line, title or transition.
    - Explore the raw footage and transcripts of every scene before proposing a story; list unused lines that add setup, payoff, humour or emotion.
 2. **One emotional centre per episode**. Ask the creator what it is; never assume.
 3. **Juxtaposition (Kuleshov)**: pair shots so contrast creates meaning without narration.
 4. **Pacing matches emotion**: quick cuts for energy, lingering takes for awe, dread or reflection.
 5. **Eye trace and continuity**: guide the eye with movement, light and colour.
 6. **Sound is half the story**: J/L-cuts, ambience, strategic silence, purposeful SFX, emotion sounds and a layered score.
-7. **Economy**, always within the dialogue rule.
-8. **Retention**: hook in the first 5-10 s, open loops paid off later, pattern breaks every 20-40 s in talking sections (new angle, punch-in, b-roll, text pop), b-roll recap of the previous episode.
+7. **Show what is talked about**: zoom, b-roll or a freeze on the thing being described.
+8. **Economy**, always within the dialogue rule.
+9. **Retention**: hook in the first 5-10 s, open loops paid off later, pattern breaks every 20-40 s in talking sections (new angle, punch-in, b-roll, text pop), b-roll recap of the previous episode, an ending VO with a comment question, next-part tease and subscribe line.
+
+Editing craft and lessons learned from real feedback (jump cuts, J/L-cuts, text placement, pop sounds, memes, face vs b-roll, guide lines, ending): [references/editing-lessons.md](references/editing-lessons.md). Every agent that touches the timeline reads it.
 
 ## 4. Beat sheet format
 
@@ -100,16 +109,21 @@ Per beat: scene name, emotional job, intensity (1-10), start/end time, shot type
 |---|---|
 | All | this file + `vlog.config.yaml` |
 | Role details for any agent | [references/agents.md](references/agents.md) |
+| Editor, VFX artist, Meme editor, Sound designer, Retention and QA reviewers | [references/editing-lessons.md](references/editing-lessons.md) |
 | Score composer, Music supervisor, Sound designer, AI generator (VO) | [references/score-and-sound.md](references/score-and-sound.md) |
 | Colourist, Pipeline engineer, QA reviewer | [references/color-and-delivery.md](references/color-and-delivery.md) |
 | VFX artist, Editor, Meme and comedy editor | [references/effects-toolkit.md](references/effects-toolkit.md) |
-| Pipeline engineer (scripting, files) | [references/resolve-automation.md](references/resolve-automation.md) |
+| Pipeline engineer (Resolve, drives, proxies, episode setup, files) | [references/resolve-automation.md](references/resolve-automation.md) |
+| Pipeline engineer / Tools keeper, Footage logger, Thumbnail designer, VFX artist | [references/local-tools.md](references/local-tools.md) |
+| Thumbnail designer, Packaging and publish | [references/thumbnails.md](references/thumbnails.md) |
 
 ## 6. Final delivery checklist (QA reviewer)
 
-- No mid-sentence cuts; every dropped line approved; dialogue speed within limit.
-- Audio acceptance test passed: about -14 LUFS integrated, true peak <= -1 dBTP, no clipping, dialogue clearly above music, music ducked under speech, no music looping into tails.
+- No mid-sentence cuts; every dropped line approved; dialogue speed within limit; duplicate-dialogue scan done.
+- Nothing changed since the last approved version that is not on an approved change list (compare timeline dumps).
+- Every title, card and text-behind-subject effect visible on a frame grab (compare with the last approved cut); no ghost artefacts from face-refinement filters on faceless shots.
+- Audio acceptance test passed: about -14 LUFS integrated, true peak <= -1 dBTP, no clipping, dialogue clearly above music, music ducked under speech, no music chopped mid-phrase or looping into tails.
 - No SFX, laugh or meme covering words; no effect covering faces or captions.
-- Sample frames from every source checked at 100% zoom; no offline media; enough disk space.
-- Every placeholder (meme slot, VO slot) replaced or approved; performance-disabled nodes re-enabled.
-- Render-time estimate shown and the creator's OK received.
+- Sample frames from every source checked at 100% zoom on full-quality media; no offline media; every track enabled; enough disk space.
+- Every placeholder (meme slot, VO slot) replaced or approved; performance-disabled nodes re-enabled on the FINAL timeline.
+- Render-time estimate shown and the creator's OK received; export gets a new version name.

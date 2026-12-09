@@ -62,6 +62,8 @@ One short sound per real emotional moment, from `<SFX_LIBRARY_DIR>`:
 - Awkward: record scratch, beat of silence, boing.
 - Cartoon actions: boing, cartoon jump, muffled fall.
 
+Every on-screen pop-in also gets a UI sound (pop, ding, click, stamp, typewriter, wipe, glitch, reverse whoosh): see editing-lessons.md.
+
 Rules: place in a speech gap right after the line (from word timestamps), never over a word; if no gap, about -20 dB or skip. Laughs and stings about -12 to -16 dB. One sound per moment, only on real moments. List each in the beat sheet.
 
 ## 7. Leitmotifs and series identity
@@ -105,4 +107,7 @@ Suggested library categories: `music_bgm, risers, transitions_whoosh, hits_impac
 - Delivery: friendly, natural travel-vlogger energy, not hype-shouting.
 - Place names: write them normally in the script; put pronunciation guidance in the style text, never split syllables or add ellipses inside names.
 - Verify every take before download: voice only? any non-speech sounds (with timestamps)? names natural? Present clean takes and get the creator's pick before spending credits.
+- Voice settings for speech-generation tools: voice only (backing music off); style text starts "spoken voiceover only, dry studio voice recording, a cappella speech"; negative style includes "music, instrumental, beat, drums, beatbox, vocal percussion, mouth clicks, humming, singing, background music, sound effects, ambience, reverb, theatrical, over-enunciated, spelling out syllables". Ask for each place name "once as one smooth natural word like a local guide".
+- Downloading usually costs credits: get the creator's pick first.
+- **The creator's own recordings**: copy them from `voice_over.recordings_dir` into `<EPISODE_DIR>/assets/vo`, verify the copy (hash), remove originals only when told to move them, convert to 48 kHz WAV and clean (high-pass 80 Hz, `afftdn` noise reduction, light compression, `loudnorm` to about -15 LUFS / -1.5 dBTP), and check the words against a local transcript before placing.
 - Placement: split the take at silences; place each line only in a speech gap from the VAD map, never over someone talking. If no gap exists, drop the line, let an on-screen label carry it, and tell the creator.

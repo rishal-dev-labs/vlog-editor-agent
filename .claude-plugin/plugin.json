@@ -1,0 +1,22 @@
+{
+  "name": "vlog-editor-agent",
+  "version": "2.0.0",
+  "description": "A story-first vlog post-production agent team for DaVinci Resolve: a Director plus 19 specialist subagents (story, edit, score, sound, colour, VFX, QA, thumbnails, Shorts, publishing) with local Whisper, ComfyUI and thumbnail tools.",
+  "author": {
+    "name": "devrishal-organisation"
+  },
+  "homepage": "https://github.com/devrishal-organisation/vlog-editor-agent",
+  "repository": "https://github.com/devrishal-organisation/vlog-editor-agent",
+  "license": "MIT",
+  "keywords": [
+    "video-editing",
+    "davinci-resolve",
+    "vlog",
+    "youtube",
+    "agents",
+    "subagents",
+    "whisper",
+    "comfyui"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

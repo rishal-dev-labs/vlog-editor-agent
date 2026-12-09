@@ -1,0 +1,27 @@
+# VLOG TOOLS - index (read this FIRST before installing anything or using the cloud)
+
+Folder: <TOOLS_DIR>   Last updated: <DATE>   Machine: <GPU, VRAM, OS, Python version>
+Agents start every tool hidden (Windows: CREATE_NO_WINDOW, stdin DEVNULL) and run one heavy GPU job at a time.
+Health check: python healthcheck.py [tool ...]
+
+1. whisper/  - speech to text (faster-whisper large-v3, word timestamps, VAD)
+   Run:     whisper/env/<bin>/python whisper/tx.py OUT.json --lang <code> --prompt "<names, places>" [--en] FILE[@start-end] ...
+   Rebuild: whisper/install.bat (Windows) or whisper/install.sh
+   Existing transcripts: <list OUT.json files here so they are reused, never redone>
+   Notes: <speed, e.g. "3-8 min per clip with Resolve open; leave --en off on near-silent clips">
+
+2. thumbnails/thumbmaker.py + venv/  - 1280x720 thumbnails + _phone.jpg shrink test
+   Run:     venv/<bin>/python thumbnails/thumbmaker.py job.json   (see thumbnails/example_job.json)
+
+3. comfyui/  - local image models for pro thumbnails (IC-Light, Realistic Vision + inpainting, BiRefNet, CodeFormer, Real-ESRGAN)
+   Start:   comfyui/ComfyUI/venv/<bin>/python comfyui/ComfyUI/main.py --listen 127.0.0.1 --port 8188
+   Run:     venv/<bin>/python thumbnails/comfy_person.py persons.json
+   Status:  <e.g. "IC-Light not yet reliable on a 6 GB GPU - test before using on faces">
+
+4. graphics/  - 4K ProRes 4444 alpha cards and the vertical story window
+   Run:     venv/<bin>/python graphics/info_card.py --label ... --text ... --out card.mov
+            venv/<bin>/python graphics/story_window.py --out <folder>
+
+5. ffmpeg / ffprobe on PATH  - frames, keying, loudness, GPU proxies (h264_nvenc)
+
+Rule: every new tool gets its own subfolder here, a line in this file, and a line in the skill's references/local-tools.md.

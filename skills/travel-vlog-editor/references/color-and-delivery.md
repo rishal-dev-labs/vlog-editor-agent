@@ -13,7 +13,7 @@ For the Colourist, Pipeline engineer and QA reviewer.
 2. Fixed node order per clip: balance/exposure, white balance, contrast, (NR/stabilise), look, skin, vignette, grain. Correct first, then style.
 3. Shot matching: one hero shot per scene; match every source (phones, camera, drone, AI cutaways) to it.
 4. Series look on a timeline/group node from `series.look`: film print emulation (Film Look Creator or a 2383-style print LUT) at 30-60%.
-5. Skin stays on the vectorscope skin line under every look; light skin smoothing on talking shots.
+5. Skin stays on the vectorscope skin line under every look; light skin smoothing on talking shots only. Face refinement only on clips with a face on screen for the whole clip (on faceless frames it leaves a ghost face oval).
 6. Finishing: subtle halation on highlights, gentle vignette, fine grain (never over NR artefacts).
 7. Mood by beat: cooler/desaturated for tension, warmer for happy and emotional-centre beats, within one series look.
 8. Check scopes and 100% zoom: no clipped skies, no crushed faces.
@@ -34,14 +34,19 @@ For the Colourist, Pipeline engineer and QA reviewer.
 
 ## Performance on a low-power GPU (`hardware.low_power_gpu: true`)
 - While editing: NR and Halation nodes disabled, Smart Cache off, proxy resolution Quarter, Prefer Proxies. Don't grab frames on the Color page while it is busy.
+- Avoid heavy OFX (face refinement, temporal NR, Magic Mask, Optical Flow) on the edit timeline; they can freeze Resolve on a laptop GPU.
 - If Resolve freezes: stop sending commands, tell the creator, wait for a restart, continue from the last saved state.
 - Track every node disabled for performance (list + markers) so they are re-enabled before render.
 
 ## Pre-render checklist
-1. Re-enable all performance-disabled NR and Halation nodes.
-2. Replace every placeholder (meme slots, VO slots) or get the creator's OK.
-3. No offline media; all markers done or approved.
-4. Show render time and disk space; get the creator's OK; then render.
+1. Duplicate the edit timeline as FINAL and re-enable all performance-disabled NR, Halation and Film Grain nodes there (keep the edit timeline light).
+2. Render from original media (proxies off), with all originals online on a fast drive.
+3. Every video and audio track enabled and unlocked (check by script).
+4. Duplicate-dialogue scan and timeline dump comparison done; all approved items checked against the change list, with done vs open reported to the creator.
+5. Every text-behind-subject title and card checked on a frame grab; no face-refinement ghosts on faceless shots.
+6. Replace every placeholder (meme slots, VO slots) or get the creator's OK.
+7. No offline media; all markers done or approved.
+8. Show render time and disk space; get the creator's OK; render to a new version name; verify the result in the exported file.
 
 ## Marker convention
 Cyan: done. Yellow: needs the creator's decision. Red: needs manual GUI work. Purple: meme slot. Blue: VO slot. Green: music notes.

@@ -33,5 +33,14 @@ This example shows how the `travel-vlog-editor` skill was tuned for a multi-day 
 <DRONE_FOOTAGE_DIR>/day-{N}/
 <WORKING_DIR>/ep{N}_agents/<role>/        # agent outputs
 <SFX_LIBRARY_DIR>/<category>/ + index.csv
-<EXPORT_DIR>/Iceland_Day{N}_Final.mp4 (+ .srt, Shorts)
+<EXPORT_DIR>/Iceland_Day{N}_v{VERSION}.mp4 (+ .srt, Shorts)
+<PROJECTS_DIR>/Iceland Day {N}/raw + assets   # working copy, deleted after publishing
 ```
+
+## Lessons that became rules
+Feedback from this series turned into general rules in `references/editing-lessons.md`, for example:
+- A next-stop voice-over plays on each map hop, and the day's first map gets a "today's plan" line.
+- Face-refinement filters copied onto landscape shots left a ghost face on the sky: now only on clips with a face throughout.
+- A text-behind-the-mountain title vanished after a Resolve restart (lost Magic Mask): now checked after every restart and before every render.
+- A 2.5 km walk was first labelled with a crater 15 km away: on-screen places are now fact-checked against what was said and where the drone actually was.
+- Removing an old Python version broke the Whisper environment: the Tools keeper now rebuilds every venv after a Python change.

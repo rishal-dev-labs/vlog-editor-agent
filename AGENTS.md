@@ -1,14 +1,16 @@
 # AGENTS.md
 
-Instructions for AI coding agents (GitHub Copilot, Codex, Cursor, Gemini CLI and others) working with this repository or using its skills.
+Instructions for AI coding agents (GitHub Copilot, Codex, Cursor, Gemini CLI and others) that use or change this repository.
 
-## Using the skills
-- Skills live in `skills/<name>/SKILL.md`. Read `SKILL.md` first, then only the `references/*.md` file the current task needs.
-- Before editing a vlog, the project must have a `vlog.config.yaml` (template: `skills/travel-vlog-editor/assets/vlog.config.example.yaml`). If it is missing or still has `<PLACEHOLDER>` values, ask the user for them; never guess paths or names.
-- Follow the Hard rules in `SKILL.md`: never cut mid-sentence, get approval for the beat sheet and before every render, never delete user files without permission.
+## Using the agent team
+- The Director's instructions are `skills/travel-vlog-editor/SKILL.md`. Read it first, then only the `references/*.md` the current step needs.
+- Each specialist role is described in `agents/<role>.md` (frontmatter + instructions). If your tool can start sub-agents, start one per role with that file; otherwise do the role as a separate pass.
+- The project must have a `vlog.config.yaml` (template: `skills/travel-vlog-editor/assets/vlog.config.example.yaml`). If it is missing or has `<PLACEHOLDER>` values, ask the user; never guess paths or names.
+- Follow the Hard rules: never cut mid-sentence; beat sheet approval before building; a numbered change approval list before any timeline change; approval before every render; never delete user files without permission.
+- Transcription, thumbnails, AI images and graphics run with the local tools in `tools.dir` (`references/local-tools.md`); run `tools/healthcheck.py` first.
 
-## Contributing to this repo
-- One folder per skill under `skills/`; folder name = `name` in frontmatter (lowercase, hyphens).
-- Keep `SKILL.md` under 500 lines; move detail to `references/`.
-- No personal data: names, drive letters, home folders, voice names and channel details must be `<PLACEHOLDERS>`.
-- Run `python3 scripts/validate_skills.py` before opening a PR.
+## Changing this repo
+- Roles live in `scripts/build_agents.py`. Edit them there, then run `python3 scripts/build_agents.py` to regenerate `agents/`. CI fails if `agents/` is out of date.
+- Keep `SKILL.md` under 500 lines; put detail in `references/`.
+- No personal data anywhere: names, drive letters, home folders, voice names, channel details and project paths must be `<PLACEHOLDERS>`. `scripts/validate_skills.py` checks this.
+- Before a PR: `python3 scripts/build_agents.py --check`, `python3 scripts/validate_skills.py`, `python -m pytest app/tests`, and `claude plugin validate .` if Claude Code is installed.
