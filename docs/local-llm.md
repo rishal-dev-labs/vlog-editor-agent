@@ -20,7 +20,7 @@ flowchart LR
 | | Claude | Local model |
 |---|---|---|
 | Story, beat sheet, judgement | Strong | Noticeably weaker; expect more back-and-forth |
-| Tool calling across 20 agents | Reliable | Depends heavily on the model; small models lose track |
+| Tool calling across 23 agents | Reliable | Depends heavily on the model; small models lose track |
 | Cost | Pay per use / plan | Free after hardware |
 | Privacy | Prompts go to Anthropic | Everything stays on your machine |
 | GPU | None needed locally | A capable model needs roughly 16-24 GB of VRAM (or fast unified memory) |

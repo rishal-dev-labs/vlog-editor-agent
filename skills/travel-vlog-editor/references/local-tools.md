@@ -1,6 +1,6 @@
 # Local tools and local models
 
-For the Pipeline engineer (Tools keeper), Footage logger, Thumbnail designer, VFX artist and AI generator.
+For the Tools keeper, Pipeline engineer, Footage logger, Thumbnail designer, Motion graphics designer, VFX artist and AI generator.
 
 All heavy media work runs on the creator's own computer with free local models, from one folder: `<TOOLS_DIR>` (`tools.dir` in the config), indexed in `<TOOLS_DIR>/TOOLS.md`. The repo's `tools/` folder installs it. Never send footage to a cloud workspace for transcription or image work when the local tool exists: cloud sandboxes are slow (few CPU cores, no GPU) and worse at non-English speech.
 
@@ -12,6 +12,8 @@ All heavy media work runs on the creator's own computer with free local models, 
 | `thumbnails/thumbmaker.py` | 1280x720 thumbnails + phone-size test: cut-out, face relight, bold text | `venv/<bin>/python thumbnails/thumbmaker.py job.json` |
 | `comfyui/` + `thumbnails/comfy_person.py` | Local image models: IC-Light relight, Realistic Vision SD1.5 + inpainting, BiRefNet cut-out, CodeFormer face restore, Real-ESRGAN upscale | start ComfyUI on 127.0.0.1:8188, then `python thumbnails/comfy_person.py persons.json` |
 | `graphics/` | Info cards and the vertical story window as 4K ProRes 4444 alpha clips | `venv/<bin>/python graphics/info_card.py ...`, `graphics/story_window.py` |
+| HyperFrames (optional, installed separately) | HTML + GSAP to video for captions, callouts and custom graphics | see [motion-graphics.md](motion-graphics.md) |
+| ClearerVoice-Studio (optional, installed separately) | Wind, noise and echo removal on dialogue | clean a copy for the mix only; transcribe the original; check the output level after every run |
 | ffmpeg / ffprobe | Frames, proxies (NVIDIA `h264_nvenc`), keying, loudness | on PATH |
 
 `<bin>` is `Scripts` on Windows and `bin` on macOS/Linux.

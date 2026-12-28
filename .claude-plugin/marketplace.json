@@ -1,15 +1,15 @@
 {
   "name": "vlog-editor-agent",
-  "owner": { "name": "devrishal-organisation" },
+  "owner": { "name": "rishal-dev-labs" },
   "metadata": {
     "description": "Story-first vlog post-production agent team for DaVinci Resolve.",
-    "version": "2.0.0"
+    "version": "3.0.0"
   },
   "plugins": [
     {
       "name": "vlog-editor-agent",
-      "description": "Director + 19 specialist subagents for planning, editing, scoring, grading, reviewing, thumbnailing and publishing vlog episodes in DaVinci Resolve, with local Whisper, ComfyUI and thumbnail tools.",
-      "version": "2.0.0",
+      "description": "Director + 22 specialist subagents for planning, editing, scoring, grading, reviewing, thumbnailing and publishing vlog episodes in DaVinci Resolve, with local Whisper, ComfyUI and thumbnail tools.",
+      "version": "3.0.0",
       "source": "./",
       "license": "MIT",
       "keywords": ["video-editing", "davinci-resolve", "vlog", "youtube", "agents"],

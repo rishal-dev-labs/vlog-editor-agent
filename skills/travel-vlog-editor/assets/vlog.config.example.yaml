@@ -49,7 +49,7 @@ tools:
   gpu: nvidia                     # nvidia | apple | none  (proxies and Whisper pick the encoder/device from this)
 
 edit:
-  episode_length_minutes: [12, 15]
+  episode_length_minutes: [6, 9]
   max_dialogue_speed: 1.05
   memes_allowed: false            # true allows short meme clips/sounds from the claim-risk folder
   export_name: "<SERIES_NAME>_Ep{N}_v{VERSION}"   # every render gets a new version; approved exports are never overwritten
@@ -63,7 +63,11 @@ voice_over:                       # optional
 hardware:
   low_power_gpu: true             # turns on the performance rules (proxies, NR off while editing)
 
-agent:                            # optional: used by the standalone app (app/), ignored elsewhere
+learning:                         # references/learning-loop.md
+  log_file: <WORKING_DIR>/LESSONS_LOG.md
+
+agent:                            # mode is used everywhere; the rest only by the standalone app (app/)
+  mode: crew                      # solo | crew | studio  (see references/working-modes.md)
   backend: claude                 # claude | ollama | lmstudio | custom  (see docs/local-llm.md)
   model:                          # required for local backends, e.g. qwen3-coder or gpt-oss:20b
   base_url:                       # only for backend: custom (an Anthropic-compatible endpoint)
