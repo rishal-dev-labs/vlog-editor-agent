@@ -3,7 +3,7 @@ description: Health-check the local tools (Whisper, thumbnail maker, ComfyUI, ff
 argument-hint: [tool names, default all]
 ---
 
-Run the **Tools keeper** check from the travel-vlog-editor skill (`references/local-tools.md`) for: $ARGUMENTS (all tools if empty).
+Run the **Tools keeper** (`tools-keeper` agent) check from the travel-vlog-editor skill (`references/local-tools.md`) for: $ARGUMENTS (all tools if empty).
 
 1. Read `tools.dir` from `vlog.config.yaml` and its `TOOLS.md`.
 2. Run `python tools/healthcheck.py --tools-dir <TOOLS_DIR> <tools>` from this plugin (or the copy in the tools folder).

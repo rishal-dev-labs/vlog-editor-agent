@@ -3,7 +3,7 @@
 A terminal app that runs the same Director and specialist agents as the Claude Code plugin, built on the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview). Use it when you want the team without opening Claude Code, or to run it on a local model.
 
 ```bash
-git clone https://github.com/devrishal-organisation/vlog-editor-agent
+git clone https://github.com/rishal-dev-labs/vlog-editor-agent
 cd vlog-editor-agent
 python -m venv .venv && .venv/Scripts/activate      # macOS/Linux: source .venv/bin/activate
 pip install -e app

@@ -42,7 +42,7 @@ For the VFX artist, Editor and Meme and comedy editor.
 
 ## Stylised looks and graphics
 - **Map hop between every stop**: ~3 s clip in the series map style, route line draws from the last stop to the next (earlier route dimmed), new stop pops with name and "EP {N} · STOP x / y", whoosh in and pop on arrival, narrator names the stop if a gap allows. Render one map clip at a time to avoid running out of memory.
-- Map flyovers / route animations (e.g. Google Earth Studio exports).
+- Map flyovers / route animations (see [motion-graphics.md](motion-graphics.md#maps); check that the map source allows monetised video).
 - Photo freeze -> polaroid/scrapbook collage for recaps; polaroid cards for AI or stock images, beside faces, never over them.
 - Name-list montages: a poster that swaps picture and name on each spoken name (timed from word timestamps) with a stamp hit; AI portraits in one consistent, approved style.
 - Pop-culture references only via screenshots the creator supplies; never generate a real actor's likeness; never frames with nudity.

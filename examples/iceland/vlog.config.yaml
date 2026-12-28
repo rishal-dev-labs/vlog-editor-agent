@@ -51,7 +51,7 @@ tools:
   gpu: nvidia
 
 edit:
-  episode_length_minutes: [12, 15]
+  episode_length_minutes: [6, 9]
   max_dialogue_speed: 1.05
   memes_allowed: true
   export_name: "Iceland_Day{N}_v{VERSION}"
@@ -64,3 +64,9 @@ voice_over:
 
 hardware:
   low_power_gpu: true
+
+learning:
+  log_file: <WORKING_DIR>/LESSONS_LOG.md
+
+agent:
+  mode: crew

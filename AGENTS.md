@@ -6,7 +6,8 @@ Instructions for AI coding agents (GitHub Copilot, Codex, Cursor, Gemini CLI and
 - The Director's instructions are `skills/travel-vlog-editor/SKILL.md`. Read it first, then only the `references/*.md` the current step needs.
 - Each specialist role is described in `agents/<role>.md` (frontmatter + instructions). If your tool can start sub-agents, start one per role with that file; otherwise do the role as a separate pass.
 - The project must have a `vlog.config.yaml` (template: `skills/travel-vlog-editor/assets/vlog.config.example.yaml`). If it is missing or has `<PLACEHOLDER>` values, ask the user; never guess paths or names.
-- Follow the Hard rules: never cut mid-sentence; beat sheet approval before building; a numbered change approval list before any timeline change; approval before every render; never delete user files without permission.
+- Follow the Hard rules: never cut mid-sentence; beat sheet approval before building; a numbered change approval list before any timeline change; approval before every render; every rule ticked with proof before work is shown (`references/quality-gates.md`); never delete user files without permission.
+- Pick a working mode: Solo, Crew (default) or Studio (`references/working-modes.md`). Log every lesson and propose it as a rule (`references/learning-loop.md`).
 - Transcription, thumbnails, AI images and graphics run with the local tools in `tools.dir` (`references/local-tools.md`); run `tools/healthcheck.py` first.
 
 ## Changing this repo

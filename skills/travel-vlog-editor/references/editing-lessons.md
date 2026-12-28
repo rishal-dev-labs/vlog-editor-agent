@@ -44,7 +44,12 @@ Pop/ding/click on entry and exit of images and cards; stamp sound on stamps; mou
 - AI and stock images go on polaroid cards beside faces, never over them.
 
 ## Picture quality
+- Before every review, look at each shot from the exported file for blown skies, unnatural skin (orange or green) and jumps between neighbours.
 - Use full-frame footage unless a crop is intended; check every shot is graded and bright enough.
-- Drone: only smooth moves; drop jerky segments.
+- Drone: only smooth moves; drop jerky segments. Measure sharpness and shake, then look at the crop actually used at 100%.
+- Check rotation on original files, not proxies; phones flip mid-clip.
+- A second camera angle goes in only when it shows something new.
+- Convert variable-frame-rate phone clips to a constant rate before editing with separately placed audio.
+- Transitions are simple (dissolve, dip, soft zoom) with one sound at most.
 - Face refinement / skin filters only on clips where a face is on screen for the whole clip. Never copy a talking-shot grade with face refinement onto food, landscape or b-roll: on faceless frames it leaves a ghost "hologram face" oval on walls or sky.
 - Vertical clips in a 16:9 timeline fill the frame (zoom about 3.2x, reframe on the subject) unless a framed story window is intended.

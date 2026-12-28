@@ -21,10 +21,17 @@ For the Colourist, Pipeline engineer and QA reviewer.
 10. Creator LUTs in `<LUT_DIR>` are references or starting points; drone log-to-Rec.709 LUTs only on log drone clips.
 11. Small targeted colour pops only when they serve the beat.
 
+12. Order of work: balance each shot, match it to the scene's hero shot, apply one creative look, then small fixes. Never stack one look on another.
+13. Pieces of one continuous take share one base grade; balancing them separately makes the scene flicker. When exposure drifts inside a take, split it at the drift instead.
+14. Faces and scenery need separate tools: one whole-shot change can fix the face or the sky, not both. Use a gradient window for the sky and a skin qualifier for the face.
+15. Probe each clip's colour transfer first: not every phone clip is HDR. Set the input colour space per clip.
+16. Scripts can set the first balance and apply LUTs. The creative grade is finished in the Color page, by the creator or by screen control with permission ([who does what](resolve-automation.md#who-does-what-in-resolve)).
+17. Before a pass over all clips, list and skip the clips that carry their own approved look or a hand grade.
+
 ## 4K / UHD standard
 1. Project at 3840x2160 at the footage's native frame rate, set before editing.
 2. Native 4K clips stay native; lower-resolution clips get Super Scale (2x for 1080p), sharpness medium.
-3. Noise reduction before sharpening: Temporal NR 2 frames, Better, threshold ~10-20; Spatial UltraNR light (~5-10). More only on night/low-light shots.
+3. Noise reduction before sharpening: Temporal NR 2 frames, Faster first (Better only on tested sections), threshold ~10-20; Spatial UltraNR light (~5-10). More only on night/low-light shots.
 4. Light sharpening after NR (radius ~0.46-0.48 or Midtone Detail +10 to +20); reject halos; skip extra sharpening on faces.
 5. Stabilise shaky handheld shots before NR.
 6. Build all text and graphics at 3840x2160.

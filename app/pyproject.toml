@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vlog-editor-agent"
-version = "2.0.0"
+version = "3.0.0"
 description = "Standalone terminal app for the vlog post-production agent team (Claude Agent SDK), with Claude or a local LLM as the brain."
 readme = "README.md"
 license = "MIT"

@@ -32,6 +32,23 @@ For the Pipeline engineer.
 ## Timeline dumps
 Before each work session and before each render, dump every timeline item (track, name, start, end, left offset, enabled, volume) to `<WORKING_DIR>/ep{N}_agents/pipeline/timeline_<date-time>.json` and diff it with the previous dump. Changes you didn't make (the creator edited in Resolve) go to the Director before anything else, so no cut is ever applied twice.
 
+## Who does what in Resolve
+Scripts are one of three ways of working. Pick the best one per step and say which one in the plan.
+
+| Step | By script | By screen control (with permission) | By hand (the creator) |
+|---|---|---|---|
+| Timeline build, trims, ripples, markers | yes | - | final trims by feel |
+| First balance per shot (CDL), LUTs, copying grades | yes | - | - |
+| Creative grade, hero shots, difficult faces | - | windows, qualifiers, curves | yes, the creator's eye decides |
+| Magic Mask, tracked windows, keyframes, retime curves | tracking after the points are placed | yes | yes |
+| Noise reduction, ResolveFX, Super Scale | check the values | yes | yes |
+| Clip levels, stems, render jobs | yes | - | listening and approval |
+
+- Mark each step that is waiting for hand work with a red marker and one plain line: what to do, where, and how it should look.
+- One mask or window template can be built by hand on a hero shot, exported as a still (.drx) and applied to the other shots by script. Re-check every shot after it.
+- Hand work is protected. Before any script runs, compare the timeline with the last snapshot, ask about changes, and never apply an automatic grade over a hand grade. List hand-graded clips and skip them in every pass over all clips.
+- After hand work, take a new snapshot and a still of each changed shot, so a restart can't lose it unnoticed.
+
 ## Resolve scripting API notes
 - Always `SetCurrentTimeline` before editing: `MediaPool.AppendToTimeline` and `DeleteClips` act on the current timeline; track enable states read wrong on non-current timelines.
 - `AppendToTimeline` places clips (startFrame/endFrame in source frames at the clip's own fps, trackIndex, recordFrame, mediaType 1 video / 2 audio). It does not ripple-insert. To change part of a clip's volume, split it by deleting and re-appending segments with continuous source offsets.

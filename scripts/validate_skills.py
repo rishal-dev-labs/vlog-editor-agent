@@ -62,13 +62,14 @@ if len(set(versions.values())) > 1: fail(f"versions disagree: {versions}")
 # Privacy: absolute paths, home folders, personal names
 path_pat = re.compile(r"(?<![\w<{%$])([A-Za-z]:[\\/](?!/)|/Users/[^<\s]|/home/(?!runner)[^<\s]|/mnt/user-data)")
 name_pat = re.compile(r"\b(rishal|devri|tanu|dvrishal|dhaaga)\b", re.I)
+REPO_OWNER = "rishal-dev-labs"  # the public GitHub organisation in install links is not personal data
 SKIP = {"validate_skills.py"}
 for f in ROOT.rglob("*"):
     if not f.is_file() or ".git" in f.parts or f.name in SKIP or "venv" in f.parts or "env" in f.parts: continue
     if f.suffix not in TEXT: continue
     for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         if path_pat.search(line): fail(f"{f.relative_to(ROOT)}:{i}: absolute path; use a <PLACEHOLDER> or a relative path")
-        if name_pat.search(line): fail(f"{f.relative_to(ROOT)}:{i}: personal name; use <CREATOR_NAME> / <CO_CREATOR_NAME>")
+        if name_pat.search(line.replace(REPO_OWNER, "")): fail(f"{f.relative_to(ROOT)}:{i}: personal name; use <CREATOR_NAME> / <CO_CREATOR_NAME>")
 
 if errors:
     print("\n".join(errors)); sys.exit(1)
