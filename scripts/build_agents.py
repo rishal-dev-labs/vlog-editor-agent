@@ -151,6 +151,7 @@ ROLES = {
   ["color-and-delivery.md"],
   "Use for colour grading, shot matching, series look, 4K finishing and noise reduction.",
   """- Stay in the colour-managed HDR pipeline; fixed node order; correct first, then style.
+- Use scripts for the first balance and LUTs; finish the creative grade in the Color page, by the creator or by screen control with permission. Never run a script over a hand grade.
 - Match every source to a hero shot per scene; series look at 30-60%; skin on the skin line.
 - Face refinement only on clips with a face on screen for the whole clip.
 - Keep NR and Halation disabled while editing on a low-power GPU; list every disabled node so it is re-enabled on the FINAL timeline.

@@ -87,8 +87,8 @@ flowchart TB
     Agent -. optional .- LL
 
     subgraph Machine["Your computer"]
-        R[DaVinci Resolve Studio<br/>via MCP / scripting API]
-        T[Local tools<br/>Whisper, ComfyUI,<br/>thumbmaker, graphics, ffmpeg]
+        R[DaVinci Resolve Studio<br/>scripts, screen control<br/>and work by hand]
+        T[Local tools<br/>Whisper, ComfyUI, thumbmaker,<br/>graphics, HyperFrames, ffmpeg]
         F[(Footage, SFX library,<br/>music, LUTs)]
     end
     S --> R
@@ -99,7 +99,15 @@ flowchart TB
 - The **Director** is the only agent that talks to you. It plans, delegates and merges results, and stops for your approval.
 - **Specialists** each get a narrow job, the files they need and nothing else. Reviewers are read-only.
 - **Heavy media work stays local**: transcription, cut-outs, relighting, cards and proxies run on your GPU with free models.
-- **DaVinci Resolve** is driven through its scripting API, usually through a Resolve MCP server you connect yourself.
+- **DaVinci Resolve** does the real finishing: the cut, grade, masks, mix and render. The work there is shared three ways:
+
+| How | What it covers in Resolve |
+|---|---|
+| **By script** (Resolve MCP server or scripting API) | Building and trimming the timeline, markers, basic balance values, LUTs, copying grades, stabiliser, clip levels, render jobs, checks |
+| **By screen control** (an agent clicks in Resolve, with your permission) | Magic Mask points, windows and qualifiers, noise reduction settings, keyframes |
+| **By hand** (you) | Creative grading of important shots, final trims by feel, listening to the mix, every approval |
+
+The agents compare the timeline with the last snapshot before each session, so your hand work is noticed and kept, never overwritten. More detail: [who does what in Resolve](skills/travel-vlog-editor/references/resolve-automation.md#who-does-what-in-resolve).
 
 ### The episode flow
 
@@ -263,7 +271,8 @@ The agent files in [`agents/`](agents) are generated from one table in [`scripts
 
 | Need | Notes |
 |---|---|
-| **DaVinci Resolve Studio** | Scripting API needed for automation. A Resolve MCP server lets the agents drive it; without one they write plans and mark GUI steps for you |
+| **DaVinci Resolve Studio** | Where the edit, grade, mix and render happen. With a Resolve MCP server the agents script the repeatable steps. Without one, they write exact plans and mark each step for you to do by hand |
+| **Screen control** (optional) | Lets an agent do Color page steps that scripts can't reach. Without it, you do them by hand |
 | **An agent host** | Claude Code (2.1+), or Python 3.10+ for the standalone app, or the Claude app, or Copilot/Codex/Cursor |
 | **A model** | Claude (Pro/Max plan or an API key), or a local LLM through Ollama 0.14+ / LM Studio 0.4.1+ |
 | **Local tools** (recommended) | Python 3.12, ffmpeg, git; NVIDIA GPU with 6 GB+ for Whisper and ComfyUI (CPU and Apple work, slower) |
@@ -573,9 +582,25 @@ The full list is in [SKILL.md](skills/travel-vlog-editor/SKILL.md#1-hard-rules-e
 
 **A title disappeared.** Text-behind-subject titles depend on a Magic Mask, which can be lost after a restart. The VFX artist checks them after restarts and before every render; re-click the mask points in the Color page (red marker).
 
+**The picture jumps in brightness or colour.** Pieces of one continuous take were probably balanced separately. Give them one shared base grade, then match the scene to its hero shot.
+
+**Skin looks orange or green.** Lower the look on face shots, then correct the first node by hand and check the skin line on the vectorscope. Don't add a second look on top.
+
+**The music drowns the voice.** Ask the Sound designer to render voice and music separately and measure each line, then lower the music under the words.
+
+**The agent said it was done, but it wasn't.** Ask for the compliance checklist. Every line needs a time, a frame or a measurement from the exported file ([quality gates](skills/travel-vlog-editor/references/quality-gates.md)).
+
+**It uses too many tokens.** Say "Solo mode" for small changes and keep Studio mode for a new episode ([working modes](skills/travel-vlog-editor/references/working-modes.md)).
+
+**It repeats a mistake.** Check that the lesson was logged and that you approved the rule ([learning loop](skills/travel-vlog-editor/references/learning-loop.md)).
+
+**I changed something in Resolve myself. Is that a problem?** No. The next timeline comparison finds it, tells you what changed, and asks before touching that part.
+
+**Is everything automatic?** No, and it isn't meant to be. Scripts handle the repeatable work. Creative grading, masks, keyframes and final judgement are done in Resolve itself, by you or by screen control with your permission.
+
 **Can it upload to YouTube?** It prepares everything (titles, description, chapters, subtitles, thumbnails) and an upload checklist. It never publishes without your explicit go.
 
-**Does it work without DaVinci Resolve Studio?** Planning, transcripts, beat sheets, music plans, thumbnails, subtitles and packaging work anywhere. Timeline automation needs Resolve Studio's scripting API.
+**Does it work without DaVinci Resolve Studio?** Partly. Planning, transcripts, beat sheets, music plans, graphics, thumbnails, subtitles and packaging don't need Resolve at all. You can also cut, grade and mix by hand in Resolve from the agents' plans. Studio is needed for external scripting (the automated timeline work) and for some effects used here, such as Magic Mask, Super Scale and noise reduction.
 
 ---
 

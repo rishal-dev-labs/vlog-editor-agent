@@ -25,7 +25,8 @@ For the Colourist, Pipeline engineer and QA reviewer.
 13. Pieces of one continuous take share one base grade; balancing them separately makes the scene flicker. When exposure drifts inside a take, split it at the drift instead.
 14. Faces and scenery need separate tools: one whole-shot change can fix the face or the sky, not both. Use a gradient window for the sky and a skin qualifier for the face.
 15. Probe each clip's colour transfer first: not every phone clip is HDR. Set the input colour space per clip.
-16. Before a pass over all clips, list and skip the clips that carry their own approved look.
+16. Scripts can set the first balance and apply LUTs. The creative grade is finished in the Color page, by the creator or by screen control with permission ([who does what](resolve-automation.md#who-does-what-in-resolve)).
+17. Before a pass over all clips, list and skip the clips that carry their own approved look or a hand grade.
 
 ## 4K / UHD standard
 1. Project at 3840x2160 at the footage's native frame rate, set before editing.

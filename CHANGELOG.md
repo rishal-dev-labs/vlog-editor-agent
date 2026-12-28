@@ -19,6 +19,8 @@ Everything learned from editing more episodes with the team since v2.0.
 - Default episode length is 6-9 minutes (was 12-15).
 - The episode opens on its best real moment; the previous-episode recap is optional and at most 5 s.
 - `shorts-editor` is now the Shorts and reels director: each Short is its own small story, 10-25 s by default.
+- Resolve work is described as it really happens: by script, by screen control and by hand, with hand grades protected from later scripts.
+- FAQ and troubleshooting rewritten for v3.0.
 - Colour rules: balance, match, look, then small fixes; one base grade per continuous take; per-clip input colour space.
 - Links point to `rishal-dev-labs/vlog-editor-agent`. The privacy check allows that organisation name and nothing else.
 
